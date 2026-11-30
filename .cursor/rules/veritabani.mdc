@@ -1,0 +1,18 @@
+---
+description: Supabase şema ve migration kuralları
+globs: supabase/**,lib/db/**
+alwaysApply: false
+---
+
+# Veritabanı
+
+- Tablolar: `atolyeler`, `atolye_uyeleri`, `urun_tipleri`, `fiyat_kurallari`, `musteriler`, `teklifler`, `siparisler`, `siparis_durum_gecmisi`, `bildirim_log`, `rate_limits`.
+- Adlandırma: snake_case, çoğul tablo adı, `id uuid default gen_random_uuid()`, `created_at timestamptz default now()`.
+- Her iş tablosunda `atolye_id uuid not null references atolyeler(id)`.
+- Para sütunları `integer` (kuruş). Durumlar `check` kısıtı veya enum: `olcu_alindi | uretimde | hazir | montaj | teslim_edildi | iptal`.
+- `teklifler.takip_kodu`: tahmin edilemez (en az 16 karakter), benzersiz, indeksli.
+- Durum değişimi `siparis_durum_gecmisi` kaydı oluşturur; e-posta tetikleyicisi bu kayda bağlanır.
+- RLS politikaları migration içinde, tabloyla birlikte yazılır.
+- Tip üretimi: `npx supabase gen types typescript` → `lib/db/types.ts`. Elle tip yazma.
+- Örnek veri `supabase/seed.sql` içinde: 1 atölye, pimapen fiyat kuralları.
+- Veri API'ye otomatik yetki kapalıdır: her yeni tabloda migration içinde gereken rollere (authenticated, gerekirse anon) açık GRANT yaz ve RLS politikalarını birlikte ekle; yalnızca gereken işlemleri (select/insert/update) ver.

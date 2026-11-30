@@ -1,0 +1,15 @@
+---
+description: Front-end tasarım kalitesi (4. ilke)
+globs: ["app/**/*.tsx", "components/**/*.tsx", "**/*.css"]
+alwaysApply: false
+---
+# Front-End Tasarım Kalitesi
+- Renk, boşluk, yarıçap ve gölge için tasarım token'ları (CSS değişkenleri) kullan; sabit renk kodu yazma.
+- Açık ve koyu tema desteği; kontrast WCAG AA (metin ≥ 4.5:1).
+- Tek yazı tipi ailesi, en çok 3 boyut/ağırlık hiyerarşisi; satır uzunluğu 60–75 karakter.
+- 4/8 px boşluk ölçeği; bileşenler shadcn/ui üzerinden, kopya stil yok.
+- Mobil öncelikli; dokunma hedefi ≥ 44 px; 360 px genişlikte yatay kaydırma yok.
+- Her ekranda yükleniyor, boş ve hata durumu tasarlanır.
+- Klavye ile gezilebilir, görünür odak halkası, `aria-label` ve form etiketleri zorunlu.
+- Animasyon kısa (≤ 200 ms), `prefers-reduced-motion` saygı görür.
+- Genel "yapay zekâ şablonu" görünümünden kaçın: marka rengi, tutarlı ikon seti, anlamlı mikro metinler (Türkçe, sade).

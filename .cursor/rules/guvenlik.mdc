@@ -1,0 +1,38 @@
+---
+description: Güvenlik kuralları (API, veritabanı, auth, AI girdisi)
+globs: app/api/**,lib/**,supabase/**,middleware.ts,actions/**
+alwaysApply: false
+---
+
+# Güvenlik
+
+## Sırlar ve ortam
+- Anahtarlar yalnızca `process.env`; `NEXT_PUBLIC_` sadece Supabase URL ve anon key için.
+- `SUPABASE_SERVICE_ROLE_KEY`, `AI_API_KEY`, `RESEND_API_KEY` yalnızca sunucuda; bu dosyalara `import "server-only"` ekle.
+- `.env.example` güncel tutulur, gerçek değer içermez.
+
+## Veritabanı (Supabase)
+- Her tabloda RLS AÇIK. Policy'siz tablo bırakma.
+- Her tabloda `atolye_id` (tenant) bulunur; policy'ler `auth.uid()` ile atölye üyeliğine bağlanır.
+- Service role yalnızca sunucu tarafında, kısa ve gerekçeli kullanılır; istemciye asla gitmez.
+- Müşteri (anonim) yalnızca kendi teklif/sipariş takip koduyla (rastgele, tahmin edilemez token) okuyabilir.
+- Şema değişikliği = yeni migration dosyası (`supabase/migrations/`). Elle dashboard değişikliği yok.
+
+## API ve girdi
+- Her route/server action: önce zod doğrulama, sonra yetki kontrolü, sonra iş mantığı.
+- Yönetim uçları oturum + atölye üyeliği ister; yalnızca UI'da gizlemek yetki sayılmaz.
+- Herkese açık uçlar (sohbet, teklif oluşturma, takip) için IP+oturum bazlı hız sınırı ve gövde boyutu sınırı (ör. mesaj ≤ 1000 karakter).
+- Hata yanıtları genel olur; stack trace, SQL, anahtar sızdırma. Detay yalnızca sunucu logunda.
+- SQL: Supabase istemcisi/parametreli sorgu; string birleştirme yasak.
+- Kullanıcı verisini `dangerouslySetInnerHTML` ile basma.
+
+## AI güvenliği
+- Müşteri mesajı güvenilmez girdidir (prompt injection). Sistem talimatı ile kullanıcı metni ayrı mesajlarda gider.
+- AI çıktısı yalnızca zod şemasına uyan JSON olarak kabul edilir; uymazsa reddet, tek kez yeniden dene.
+- AI fiyat, indirim veya durum değiştiremez; yalnızca ürün tipi/ölçü/seçenek çıkarır.
+- Çıkarılan değerler fiyat motoruna girmeden önce sınırlarla doğrulanır (ör. 30–1000 cm).
+
+## Kişisel veri
+- Telefon/e-posta loglara yazılmaz. E-posta şablonlarında yalnızca gerekli bilgi bulunur.
+- Güvenlik başlıkları (`next.config.ts`): CSP, X-Frame-Options, Referrer-Policy, X-Content-Type-Options.
+- `npm audit` yüksek seviye açık varsa faz kapatılmaz.

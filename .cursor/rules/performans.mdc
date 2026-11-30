@@ -1,0 +1,34 @@
+---
+description: Hız/performans kuralları
+globs: app/**,components/**,lib/**
+alwaysApply: false
+---
+
+# Performans
+
+## Hedefler
+- Lighthouse (mobil): Performans ≥ 90, LCP < 2.5 sn, CLS < 0.1, INP < 200 ms.
+- İlk yükte JS < 150 KB gzip (sayfa başına). Aşılırsa nedenini PROGRESS.md'ye yaz.
+
+## Render
+- Server Component varsayılan; veri sunucuda çekilir, istemciye yalnızca gereken prop gider.
+- Ağır istemci bileşenleri (PDF önizleme, grafikler) `next/dynamic` ile geç yüklenir.
+- Her listede sayfalama (varsayılan 20 kayıt); sınırsız `select *` yasak, yalnızca gereken sütunlar seçilir.
+- Bağımsız veri çağrıları `Promise.all` ile paralel yapılır; ardışık await zinciri kurma.
+- Her veri çeken sayfada `loading.tsx` / Suspense iskeleti bulunur.
+
+## Veritabanı
+- Sık filtrelenen sütunlara index: `atolye_id`, `durum`, `created_at`, `takip_kodu`.
+- N+1 sorgu yok; ilişkili veri tek sorguda (join/select ilişkisi) alınır.
+- Fiyat kuralları atölye başına önbelleğe alınır (`unstable_cache` + etiketle geçersiz kılma).
+
+## AI maliyeti ve hızı
+- Çıkarma isteği tek çağrı, kısa sistem talimatı, JSON çıktı, düşük `max_tokens`.
+- Sabit sistem talimatı ve ürün şeması prompt caching ile gönderilir.
+- Geçmiş sohbet son N mesajla sınırlıdır (varsayılan 6).
+- AI yanıtı akış (streaming) ile gösterilir; bekleme hissi azalır.
+
+## Diğer
+- Görseller `next/image`, fontlar `next/font` (self-host), harici script yok.
+- E-posta ve PDF üretimi istek yolunu bloklamaz (route handler içinde ayrı adım / `after()`).
+- Gereksiz `useEffect` ile veri çekme yok.

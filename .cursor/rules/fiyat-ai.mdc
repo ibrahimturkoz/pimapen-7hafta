@@ -1,0 +1,24 @@
+---
+description: Fiyat motoru ve AI çıkarma kuralları
+globs: lib/pricing/**,lib/ai/**,app/api/chat/**,app/api/quote/**
+alwaysApply: false
+---
+
+# Fiyat motoru ve AI
+
+## Fiyat motoru (`lib/pricing`)
+- Saf fonksiyonlar: `calculatePrice(input, rules) => PriceBreakdown`. Veritabanı/ağ çağrısı yok.
+- Para kuruş tamsayısıdır. Alan (m²) hesabı: `en_cm * boy_cm` ile tamsayı cm² üzerinden, en sonda yuvarla.
+- Kalem kalem döküm döndür: temel fiyat, minimum m² düzeltmesi, cam farkı, renk farkı, aksesuarlar, ara toplam, KDV, genel toplam.
+- Birim `m2` veya `adet`; minimum alan ve yuvarlama kuralı ürün tipi başına kuralda tutulur.
+- Geçersiz girdi (ölçü sınır dışı, bilinmeyen seçenek) → açık hata türü döner, tahmin edilmez.
+- Her kural için birim test: pimapen, cam balkon, mobilya; uç değerler; kuruş yuvarlama.
+
+## AI çıkarma (`lib/ai`)
+- Tek görev: serbest metinden `{urun_tipi, olculer, adet, secenekler, eksik_alanlar}` çıkarmak.
+- Çıktı zod şemasıyla doğrulanır; şema dışı alan atılır. Ürün tipi ve seçenekler atölyenin tanımlı listesinden seçilir (enum olarak prompt'a verilir).
+- Eksik alan varsa AI yalnızca kısa bir soru üretir; fiyat, indirim, süre sözü vermez.
+- Birimler normalize edilir (m, cm, mm → cm). "300x240" = en x boy.
+- Prompt dosyaları `lib/ai/prompts/` altında sürümlü ve kısa tutulur. Gereksiz örnek ekleme (token).
+- AI hata/zaman aşımı: kullanıcıya form yedeğine geç ("Ölçüleri forma girin") ve hatayı logla.
+- AI çağrıları test edilirken sahte (mock) istemci kullanılır; testler gerçek API'ye gitmez.

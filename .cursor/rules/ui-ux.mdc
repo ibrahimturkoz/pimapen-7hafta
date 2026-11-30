@@ -1,0 +1,39 @@
+---
+description: UI/UX ve modern şablon kuralları
+globs: components/**,app/**/*.tsx,app/globals.css
+alwaysApply: false
+---
+
+# UI / UX (modern şablon)
+
+## Tasarım sistemi
+- shadcn/ui + Tailwind; renk, yarıçap, aralık yalnızca CSS değişkenleri/tema token'larından gelir. Rastgele hex yok.
+- Tek yazı tipi ailesi (`next/font`, ör. Inter). Başlık/gövde ölçeği tutarlı.
+- Açık/koyu tema desteği; kontrast WCAG AA (≥ 4.5:1).
+- Boşluk 4/8 px ızgarası. Bileşenler `components/ui` (ham) ve `components/features` (iş) olarak ayrılır.
+
+## Mobil öncelikli
+- Atölye ustaları ve müşteriler çoğunlukla telefondan girer: önce 360 px tasarla, sonra genişlet.
+- Dokunma hedefi ≥ 44 px. Tek elle kullanım: ana eylem düğmesi alt kısımda/kolay erişimde.
+- Tablolar mobilde kart listesine dönüşür.
+
+## Durumlar (her ekranda zorunlu)
+- Yükleniyor: iskelet (skeleton). Boş durum: açıklama + tek eylem düğmesi. Hata: anlaşılır Türkçe mesaj + "Tekrar dene".
+- Her mutasyonda sonuç bildirimi (toast); yıkıcı eylemde onay penceresi.
+- Formlar: anlık doğrulama, alan altı hata mesajı, gönderirken düğme devre dışı + yükleme göstergesi.
+
+## Sohbet ekranı (müşteri)
+- Tek ekran, büyük giriş alanı, örnek mesaj önerileri ("300x240 cam balkon").
+- AI eksik bilgi sorarken hızlı yanıt düğmeleri sun (ör. cam tipi seçenekleri).
+- Teklif kartı: ürün, ölçü, seçenekler, toplam fiyat (KDV dahil/hariç net), "Onayla" ve "PDF indir".
+- Sipariş takibi: adım göstergesi (ölçü alındı → üretimde → hazır → montaj).
+
+## Yönetim paneli (usta)
+- Üstte özet kartları (bekleyen teklif, üretimde, bu hafta teslim), altında filtrelenebilir liste.
+- Durum değiştirme tek dokunuş; durum rozetleri renk + metin (yalnızca renge güvenme).
+- Fiyat tablosu satır içi düzenlenebilir, kaydetmeden önce değişiklik özeti gösterilir.
+
+## Erişilebilirlik
+- Anlamlı HTML (button, label, nav, main), klavye ile gezinme, görünür odak halkası, `aria-live` ile sohbet güncellemeleri.
+- Hareket `prefers-reduced-motion` değerine uyar. Animasyon 150–250 ms.
+- Yalnızca ikonla düğme yapma; `aria-label` ekle.

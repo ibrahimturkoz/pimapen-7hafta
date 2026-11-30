@@ -1,0 +1,40 @@
+---
+description: Çekirdek kurallar (her istekte yüklenir, kısa tutulur)
+alwaysApply: true
+---
+
+# Çekirdek Kurallar
+
+Proje: ölçüye göre üretim atölyeleri için AI destekli teklif/sipariş sistemi.
+Ayrıntı: @PROJECT.md | Durum: @PROGRESS.md | Plan: @ROADMAP.md (yalnızca indeks) | Fazlar: fazlar/faz-0.md ... faz-6.md (Faz 0 kullanıcının elle yaptığı hazırlıktır; kod yazma)
+
+## Faz çalışma düzeni
+- Kullanıcı "Faz N" derse veya @faz-N.md verirse yalnızca o dosyayı oku. Diğer faz dosyalarını açma.
+- Dosyadaki görevleri sırayla yap. Her görev bitince o satırı `- [ ]` → `- [x]` yap.
+- Faz bitince "Kabul kriterleri" maddelerini de gerçekten doğrula, sonra işaretle; `npm run check` yeşil olmadan işaretleme.
+- Faz bitince @ROADMAP.md'deki o fazın kutusunu işaretle ve @PROGRESS.md'yi güncelle.
+- Fazdaki "Okunacak kurallar" dışındaki kural dosyalarını okuma.
+
+## Çalışma biçimi (token dostu)
+- Tek seferde TEK faz, TEK görev. İstenmeyen refactor/özellik ekleme.
+- Önce yalnızca ilgili dosyaları oku; tüm repoyu tarama, büyük dosyaları sohbete yapıştırma.
+- Çıktı kısa olsun: değişen dosyalar + en fazla 3 satır özet. Kodu sohbette tekrar etme.
+- Görev bitince @PROGRESS.md dosyasını güncelle (en fazla 5 satır).
+- Belirsizlikte en fazla 1 soru sor, sonra makul varsayımla devam et ve varsayımı PROGRESS.md'ye yaz.
+- Hata alırsan: önce hata mesajını ve ilgili dosyayı oku, tahmin etme; aynı düzeltmeyi 2 kez denedikten sonra dur ve sor.
+
+## Teknoloji (sabit, değiştirme)
+Next.js (App Router) + TypeScript strict + Tailwind + shadcn/ui + Supabase + Vercel + Resend + zod + @react-pdf/renderer + Claude API (model adı `process.env.AI_MODEL`).
+
+## Kod standardı
+- Dosya <200 satır, fonksiyon <40 satır, tek sorumluluk.
+- `any` yasak. Tüm dış girdi (form, API, AI çıktısı) zod ile doğrulanır.
+- Para: kuruş cinsinden tamsayı. Float ile para hesabı yok.
+- Kullanıcıya görünen metin Türkçe; kod, değişken ve commit mesajları İngilizce.
+- Yeni bağımlılık eklemeden önce gerekçeyi tek cümleyle yaz.
+- Server Component varsayılan; `"use client"` yalnızca etkileşim gerektiğinde.
+
+## Asla
+- Fiyatı AI'a hesaplatma. Fiyatı sadece `lib/pricing` içindeki saf kod hesaplar.
+- Sırları koda yazma; `.env*` dosyalarını okuma/commit etme.
+- Test ve lint geçmeden fazı "bitti" işaretleme (`npm run check`).
