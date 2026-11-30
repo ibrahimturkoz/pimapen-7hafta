@@ -8,7 +8,7 @@
 | Projenin Konusu ve Amacı | Ölçüye göre üretim yapan küçük işletmeler için müşteri talebini AI ile anlayan, fiyatı kodla hesaplayan, PDF teklif, sipariş ve durum takibi sunan sistem |
 | Kullanılan Temel Teknolojiler | Next.js, TypeScript, Tailwind, shadcn/ui, Supabase, Vercel, Resend, @react-pdf/renderer, Claude API, zod, Vitest |
 | Canlı Sunucu (Demo) URL | https:// |
-| GitHub Kaynak Kod Linki | https://github.com/KULLANICI/pimapen-7hafta |
+| GitHub Kaynak Kod Linki | https://github.com/ibrahimturkoz/pimapen-7hafta |
 | Öğrencinin Adı Soyadı | İbrahim Türköz |
 | Öğrenci Numarası / Program | 25019921056 / Yapay Zekâ Operatörlüğü Programı |
 | Dersin Adı ve Kodu | Yapay Zeka ve Bulut Teknolojileri / YZP203 |
