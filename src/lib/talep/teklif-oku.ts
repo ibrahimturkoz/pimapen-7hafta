@@ -4,6 +4,7 @@ import {
   istanbulGunu,
   MAX_PDF_KALEMI,
   TEKLIF_GECERLILIK_GUNU,
+  type TeklifPdfKalemi,
   type TeklifPdfVerisi,
 } from "@/lib/pdf";
 
@@ -45,7 +46,7 @@ export const teklifSatiriSemasi = z.object({
 export type TeklifSatiri = z.input<typeof teklifSatiriSemasi>;
 
 // Seçenek değeri: true → seçildi, sayı → ürün başına miktar (lib/pricing ile aynı anlam).
-function secenekEtiketleri(
+export function secenekEtiketleri(
   secenekler: Record<string, unknown>,
   kurallar: { kod: string; ad: string }[],
 ): string[] {
@@ -63,24 +64,36 @@ function secenekEtiketleri(
     .sort((a, b) => a.localeCompare(b, "tr"));
 }
 
+type KalemSatiri = z.output<typeof teklifSatiriSemasi>["teklif_kalemleri"][number];
+
+export function kalemleriDonustur(kalemler: KalemSatiri[]): TeklifPdfKalemi[] {
+  return kalemler.map((k) => ({
+    urunAdi: k.urun_tipleri.ad,
+    genislikMm: k.genislik_mm,
+    yukseklikMm: k.yukseklik_mm,
+    adet: k.adet,
+    secenekler: secenekEtiketleri(k.secenekler, k.urun_tipleri.fiyat_kurallari),
+    birimFiyatKurus: k.birim_fiyat_kurus,
+    tutarKurus: k.tutar_kurus,
+  }));
+}
+
+export function teklifGunleri(satir: { created_at: string; gecerlilik_tarihi: string | null }) {
+  const teklifTarihi = istanbulGunu(new Date(satir.created_at));
+  return {
+    teklifTarihi,
+    gecerlilikTarihi: satir.gecerlilik_tarihi ?? gunEkle(teklifTarihi, TEKLIF_GECERLILIK_GUNU),
+  };
+}
+
 // Toplam, kayıttaki toplam_kurus'tur: müşterinin ekranda gördüğü tutarla aynıdır, yeniden hesaplanmaz.
 export function pdfVerisineDonustur(girdi: unknown): TeklifPdfVerisi {
   const satir = teklifSatiriSemasi.parse(girdi);
-  const teklifTarihi = istanbulGunu(new Date(satir.created_at));
   return {
     atolye: satir.atolyeler,
     musteriAd: satir.musteri_ad,
-    teklifTarihi,
-    gecerlilikTarihi: satir.gecerlilik_tarihi ?? gunEkle(teklifTarihi, TEKLIF_GECERLILIK_GUNU),
-    kalemler: satir.teklif_kalemleri.map((k) => ({
-      urunAdi: k.urun_tipleri.ad,
-      genislikMm: k.genislik_mm,
-      yukseklikMm: k.yukseklik_mm,
-      adet: k.adet,
-      secenekler: secenekEtiketleri(k.secenekler, k.urun_tipleri.fiyat_kurallari),
-      birimFiyatKurus: k.birim_fiyat_kurus,
-      tutarKurus: k.tutar_kurus,
-    })),
+    ...teklifGunleri(satir),
+    kalemler: kalemleriDonustur(satir.teklif_kalemleri),
     toplamKurus: satir.toplam_kurus,
   };
 }

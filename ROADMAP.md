@@ -19,7 +19,7 @@
 - [x] [Faz 5: AI alan çıkarma](fazlar/faz-5.md) · 25 dk
 - [x] [Faz 6: Müşteri talep ekranı](fazlar/faz-6.md) · 20 dk
 - [x] [Faz 7: PDF teklif](fazlar/faz-7.md) · 15 dk
-- [ ] [Faz 8: Onay ve sipariş](fazlar/faz-8.md) · 15 dk
+- [x] [Faz 8: Onay ve sipariş](fazlar/faz-8.md) · 15 dk
 - [ ] [Faz 9: Usta girişi ve panel](fazlar/faz-9.md) · 25 dk
 - [ ] [Faz 10: E-posta bildirimi](fazlar/faz-10.md) · 10 dk
 - [ ] [Faz 11: Yönetim: ürün ve fiyat](fazlar/faz-11.md) · 15 dk

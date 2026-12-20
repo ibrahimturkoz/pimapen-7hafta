@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonVariant } from "@/components/ui/button";
 
 type Durum = "bos" | "hazirlaniyor" | "indirildi";
 
@@ -17,7 +17,13 @@ function dosyaAdi(baslik: string | null): string {
 }
 
 // PDF sunucuda istek üzerine üretilir; sayfa beklerken kullanılabilir kalır.
-export function PdfIndir({ takipKodu }: { takipKodu: string }) {
+export function PdfIndir({
+  takipKodu,
+  variant = "primary",
+}: {
+  takipKodu: string;
+  variant?: ButtonVariant;
+}) {
   const [durum, setDurum] = useState<Durum>("bos");
   const [hata, setHata] = useState<string | null>(null);
 
@@ -52,7 +58,7 @@ export function PdfIndir({ takipKodu }: { takipKodu: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <Button fullWidth loading={durum === "hazirlaniyor"} onClick={indir}>
+      <Button variant={variant} fullWidth loading={durum === "hazirlaniyor"} onClick={indir}>
         {durum === "hazirlaniyor" ? "PDF hazırlanıyor…" : "Teklifi PDF olarak indir"}
       </Button>
       <p role="status" className="text-muted min-h-5 text-sm">

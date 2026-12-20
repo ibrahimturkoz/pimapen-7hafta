@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Alert } from "@/components/ui/alert";
 import { birimFiyatMetni, DOKUM_BASLIKLARI, kurusMetni, miktarMetni } from "@/lib/pricing";
 import type { TeklifOzeti as Ozet } from "@/lib/talep/sema";
@@ -47,6 +48,12 @@ export function TeklifOzeti({ ozet, atolyeAdi }: { ozet: Ozet; atolyeAdi: string
       </section>
 
       <PdfIndir takipKodu={ozet.takipKodu} />
+
+      <p className="text-muted text-sm">
+        Teklifi onaylamak ve siparişinizi izlemek için{" "}
+        <Link href={`/takip/${encodeURIComponent(ozet.takipKodu)}`}>teklif sayfanızı açın</Link>.
+        Bağlantıyı saklayın; size özeldir, başkasıyla paylaşmayın.
+      </p>
     </div>
   );
 }

@@ -54,9 +54,10 @@ export function ayniKaynakMi(istek: Request): boolean {
   }
 }
 
-export function istemciIpsi(istek: Request): string {
-  const ilet = istek.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const aday = ilet || istek.headers.get("x-real-ip")?.trim() || "";
+export function istemciIpsi(istek: Request | Headers): string {
+  const basliklar = istek instanceof Headers ? istek : istek.headers;
+  const ilet = basliklar.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const aday = ilet || basliklar.get("x-real-ip")?.trim() || "";
   return /^[0-9a-fA-F:.]{2,45}$/.test(aday) ? aday : "bilinmiyor";
 }
 
@@ -67,7 +68,10 @@ export function hizAnahtari(tur: HizSiniriTuru, ip: string, sir: string): string
 }
 
 // Veritabanına ulaşılamazsa isteği geçirmeyiz (kapalı başarısızlık).
-export async function hizSiniriniTuket(istek: Request, tur: HizSiniriTuru): Promise<boolean> {
+export async function hizSiniriniTuket(
+  istek: Request | Headers,
+  tur: HizSiniriTuru,
+): Promise<boolean> {
   const { limit, pencereSn } = HIZ_SINIRLARI[tur];
   const { data, error } = await yoneticiIstemcisi().rpc("hiz_siniri_tuket", {
     p_anahtar: hizAnahtari(tur, istemciIpsi(istek), env().SUPABASE_SECRET_KEY),

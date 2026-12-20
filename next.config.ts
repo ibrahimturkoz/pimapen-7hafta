@@ -7,6 +7,18 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/teklif/*/pdf": ["./src/lib/pdf/fontlar/*.ttf"],
   },
+  // Takip bağlantısı gizli koddur: arama motoruna ve Referer ile başka siteye gitmez.
+  async headers() {
+    return [
+      {
+        source: "/takip/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
