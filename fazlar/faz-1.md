@@ -1,4 +1,4 @@
-﻿# Faz 1: Proje iskeleti (15 dk)
+# Faz 1: Proje iskeleti (15 dk)
 
 **Oku:** `.cursor/rules/` → `00-genel` + 4 ilke dosyasının tümü. Başka faz dosyasını açma.
 **Ön koşul:** Faz 0 tamamlandı.
