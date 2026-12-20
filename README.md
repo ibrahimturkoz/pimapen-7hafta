@@ -163,7 +163,7 @@ Sürüm 1.0.0 canlıdadır. Bilinen sınırlar:
 
 Bu depo bir ders projesidir; ayrı bir lisans dosyası bulunmadığından tüm hakları saklıdır.
 
-- **Kurum:** Bartın MYO, Elektronik ve Otomasyon Bölümü
-- **Ders:** Yapay Zekâ Destekli Yazılım Geliştirme Süreçleri, 2026–2027
+- **Kurum:** Bartın MYO, Yapay Zeka Operatörlüğü
+- **Ders:** Yapay Zeka ve Bulut Teknolojileri, 2026–2027
 - **Öğrenci:** İbrahim Türköz
 - **Danışman:** Öğr. Gör. Celal DEMİR
