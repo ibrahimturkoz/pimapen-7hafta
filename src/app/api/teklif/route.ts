@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { musteriyeBildir } from "@/lib/talep/bildirim";
 import { atolyeKataloguOku } from "@/lib/talep/katalog";
 import { teklifKaydet } from "@/lib/talep/kayit";
 import {
@@ -40,6 +42,8 @@ export async function POST(istek: Request) {
         sonuc.durum,
       );
     }
+    const { takipKodu } = sonuc.ozet;
+    after(() => musteriyeBildir("teklif", takipKodu));
     return jsonYanit(sonuc.ozet, 201);
   } catch {
     return hataYaniti(

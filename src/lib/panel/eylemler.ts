@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { eylemYetkisi } from "@/lib/auth/sunucu";
+import { BILDIRIM_SECIMI, durumuBildir } from "@/lib/panel/bildirim";
 import {
   SIPARIS_DURUM_ETIKETI,
   SIPARIS_DURUMLARI,
@@ -52,7 +54,7 @@ export async function siparisDurumunuGuncelle(
     .eq("id", siparisId)
     .eq("atolye_id", yetki.atolye.id)
     .eq("durum", onceki)
-    .select("id");
+    .select(BILDIRIM_SECIMI);
 
   if (error) {
     if (error.code === "23514") {
@@ -65,6 +67,10 @@ export async function siparisDurumunuGuncelle(
     revalidatePath(`/panel/siparisler/${siparisId}`);
     return { hata: "Sipariş bu arada değişmiş ya da bulunamadı. Güncel durumu kontrol edin." };
   }
+
+  // Durum kaydedildi; e-posta yanıtı bekletmez, başarısız olsa da kayıt geçerli kalır.
+  const satir = data[0];
+  after(() => durumuBildir(satir, yeni));
 
   revalidatePath(`/panel/siparisler/${siparisId}`);
   revalidatePath("/panel/siparisler");

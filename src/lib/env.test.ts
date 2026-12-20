@@ -11,6 +11,7 @@ const valid = {
   GOOGLE_API_KEY: "google-test",
   RESEND_API_KEY: "re_test",
   EMAIL_FROM: "teklif@ornek.com",
+  SITE_URL: "https://teklifusta.ornek.com",
 };
 
 describe("parseEnv", () => {

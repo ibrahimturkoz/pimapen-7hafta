@@ -21,7 +21,7 @@
 - [x] [Faz 7: PDF teklif](fazlar/faz-7.md) · 15 dk
 - [x] [Faz 8: Onay ve sipariş](fazlar/faz-8.md) · 15 dk
 - [x] [Faz 9: Usta girişi ve panel](fazlar/faz-9.md) · 25 dk
-- [ ] [Faz 10: E-posta bildirimi](fazlar/faz-10.md) · 10 dk
+- [x] [Faz 10: E-posta bildirimi](fazlar/faz-10.md) · 10 dk
 - [ ] [Faz 11: Yönetim: ürün ve fiyat](fazlar/faz-11.md) · 15 dk
 - [ ] [Faz 12: Güvenlik sertleştirme](fazlar/faz-12.md) · 15 dk
 - [ ] [Faz 13: Performans ve UX denetimi](fazlar/faz-13.md) · 10 dk

@@ -22,7 +22,12 @@ const satir: TakipSatiri = {
   toplam_kurus: 2_574_000,
   gecerlilik_tarihi: "2027-01-04",
   created_at: "2026-12-20T14:30:00.000+00:00",
-  atolyeler: { ad: "Örnek Pimapen", slug: "ornek-pimapen", telefon: "0212 000 00 00", eposta: null },
+  atolyeler: {
+    ad: "Örnek Pimapen",
+    slug: "ornek-pimapen",
+    telefon: "0212 000 00 00",
+    eposta: null,
+  },
   teklif_kalemleri: [
     {
       genislik_mm: 1200,
@@ -67,9 +72,12 @@ describe("takipGorunumuneDonustur", () => {
     expect(ertesi.onaylanabilir).toBe(false);
   });
 
-  it.each(["onaylandi", "reddedildi", "suresi_doldu"] as const)("%s teklif onaylanamaz", (durum) => {
-    expect(takipGorunumuneDonustur({ ...satir, durum }, BUGUN).onaylanabilir).toBe(false);
-  });
+  it.each(["onaylandi", "reddedildi", "suresi_doldu"] as const)(
+    "%s teklif onaylanamaz",
+    (durum) => {
+      expect(takipGorunumuneDonustur({ ...satir, durum }, BUGUN).onaylanabilir).toBe(false);
+    },
+  );
 
   it("sipariş nesne ya da tek elemanlı dizi olarak gelebilir", () => {
     const siparis = {
@@ -83,7 +91,12 @@ describe("takipGorunumuneDonustur", () => {
     for (const siparisler of [siparis, [siparis]]) {
       const g = takipGorunumuneDonustur({ ...satir, durum: "onaylandi", siparisler }, BUGUN);
       expect(g.siparis?.durum).toBe("uretimde");
-      expect(g.siparis?.adimlar.map((a) => a.asama)).toEqual(["tamam", "simdi", "sirada", "sirada"]);
+      expect(g.siparis?.adimlar.map((a) => a.asama)).toEqual([
+        "tamam",
+        "simdi",
+        "sirada",
+        "sirada",
+      ]);
     }
   });
 
@@ -159,6 +172,38 @@ describe("teklifOnayYaniti", () => {
     expect(b.onayla).toHaveBeenCalledWith(KOD);
     expect(yanit.headers.get("cache-control")).toBe("private, no-store");
     expect(yanit.headers.get("x-robots-tag")).toContain("noindex");
+  });
+
+  it("yalnız yeni siparişte bildirim başlatır", async () => {
+    const siparisAcildi = vi.fn();
+    await teklifOnayYaniti(onayIstegi(), KOD, bagimliliklar({ siparisAcildi }));
+    expect(siparisAcildi).toHaveBeenCalledExactlyOnceWith(KOD);
+
+    for (const sonuc of ["zaten_onayli", "suresi_doldu", "onaylanamaz", "yok"] as const) {
+      await teklifOnayYaniti(
+        onayIstegi(),
+        KOD,
+        bagimliliklar({ onayla: async () => sonuc, siparisAcildi }),
+      );
+    }
+    expect(siparisAcildi).toHaveBeenCalledTimes(1);
+  });
+
+  it("bildirim hatası onayı bozmaz", async () => {
+    const hata = vi.spyOn(console, "error").mockImplementation(() => {});
+    const yanit = await teklifOnayYaniti(
+      onayIstegi(),
+      KOD,
+      bagimliliklar({
+        siparisAcildi: () => {
+          throw new Error(`gizli ${KOD}`);
+        },
+      }),
+    );
+    expect(yanit.status).toBe(200);
+    expect(await yanit.json()).toEqual({ sonuc: "onaylandi", yeniSiparis: true });
+    expect(JSON.stringify(hata.mock.calls)).not.toContain(KOD);
+    hata.mockRestore();
   });
 
   it("tekrar onay başarılı görünür ama yeni sipariş açılmadığını bildirir", async () => {

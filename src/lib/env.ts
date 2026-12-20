@@ -8,6 +8,8 @@ export const envSchema = z.object({
   GOOGLE_API_KEY: z.string().min(1),
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.email(),
+  // E-postadaki bağlantılar bu adresle kurulur; istekteki Host başlığına güvenilmez.
+  SITE_URL: z.url({ protocol: /^https?$/ }),
 });
 
 export type Env = z.infer<typeof envSchema>;

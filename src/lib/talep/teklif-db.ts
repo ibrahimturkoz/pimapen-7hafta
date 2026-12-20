@@ -47,6 +47,24 @@ export async function takipKoduylaTakipOku(takipKodu: string): Promise<unknown |
   return data;
 }
 
+// Bildirim alıcısı istemciden değil bu kayıttan okunur. Yalnız e-posta için gereken alanlar.
+export async function takipKoduylaBildirimOku(takipKodu: string): Promise<unknown | null> {
+  const { data, error } = await yoneticiIstemcisi()
+    .from("teklifler")
+    .select(
+      "id, musteri_ad, musteri_eposta, toplam_kurus, gecerlilik_tarihi, atolyeler(ad, telefon)",
+    )
+    .eq("takip_kodu", takipKodu)
+    .neq("durum", "taslak")
+    .maybeSingle();
+
+  if (error) {
+    console.error("bildirim_oku", error.code);
+    throw new Error("Bildirim verisi okunamadı.");
+  }
+  return data;
+}
+
 // Onay ve sipariş veritabanında tek işlemde yazılır (public.teklif_onayla).
 export async function takipKoduylaOnayla(takipKodu: string): Promise<OnaySonucu> {
   const { data, error } = await yoneticiIstemcisi().rpc("teklif_onayla", {

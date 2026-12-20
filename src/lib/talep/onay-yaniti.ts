@@ -8,14 +8,25 @@ import { takipKoduSemasi } from "./teklif-oku";
 export type OnayBagimliliklari = {
   hizSiniri: () => Promise<boolean>;
   onayla: (takipKodu: string) => Promise<OnaySonucu>;
+  // Yalnız yeni sipariş açıldığında; yanıtı bekletmemeli ve fırlatmamalı.
+  siparisAcildi?: (takipKodu: string) => void;
 };
 
 export type OnayYaniti = { sonuc: "onaylandi"; yeniSiparis: boolean };
 
+// Sipariş kaydedildi; bildirim hatası onay yanıtını bozmamalı.
+function bildirimiBaslat(siparisAcildi: OnayBagimliliklari["siparisAcildi"], takipKodu: string) {
+  try {
+    siparisAcildi?.(takipKodu);
+  } catch (hata) {
+    console.error("onay_bildirimi", hata instanceof Error ? hata.name : "bilinmiyor");
+  }
+}
+
 export async function teklifOnayYaniti(
   istek: Request,
   takipKodu: string,
-  { hizSiniri, onayla }: OnayBagimliliklari,
+  { hizSiniri, onayla, siparisAcildi }: OnayBagimliliklari,
 ): Promise<Response> {
   if (!ayniKaynakMi(istek)) {
     return ozelHataYaniti(403, "KAYNAK_GECERSIZ", "Onay bu siteden gönderilmeli.");
@@ -44,6 +55,7 @@ export async function teklifOnayYaniti(
 
   try {
     const sonuc = await onayla(kod.data);
+    if (sonuc === "onaylandi") bildirimiBaslat(siparisAcildi, kod.data);
     switch (sonuc) {
       case "onaylandi":
       case "zaten_onayli":
