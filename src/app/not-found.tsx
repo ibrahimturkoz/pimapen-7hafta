@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { buttonClasses } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default function NotFound() {
   return (
-    <main>
-      <h1>Sayfa bulunamadı</h1>
-      <p>Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Adresi kontrol edin.</p>
-      <Link href="/">Ana sayfaya dön</Link>
-    </main>
+    <EmptyState
+      title="Sayfa bulunamadı"
+      description="Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Adresi kontrol edin."
+      action={
+        <Link href="/" className={buttonClasses()}>
+          Ana sayfaya dön
+        </Link>
+      }
+    />
   );
 }

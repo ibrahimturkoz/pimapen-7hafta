@@ -4,22 +4,22 @@
 **Ön koşul:** Faz 1 tamamlandı.
 
 ## TODO
-- [ ] Renk, boşluk, radius token'ları (açık/koyu)
-- [ ] Button, Input, Select, Card, Badge, Alert bileşenleri
-- [ ] Skeleton, EmptyState, ErrorState bileşenleri
-- [ ] Mobil öncelikli sayfa düzeni
+- [x] Renk, boşluk, radius token'ları (açık/koyu)
+- [x] Button, Input, Select, Card, Badge, Alert bileşenleri
+- [x] Skeleton, EmptyState, ErrorState bileşenleri
+- [x] Mobil öncelikli sayfa düzeni
 
 ## 4 ilke kontrolü
-- [ ] **Güvenlik:** Kullanıcı metni HTML olarak basılmaz
-- [ ] **Performans:** İkon ve bileşenlerde ağır kütüphane yok
-- [ ] **UX:** Dokunma hedefi en az 44 px, görünür odak halkası
-- [ ] **Tasarım:** Kontrast WCAG AA (metin 4.5:1), iki temada tutarlı
+- [x] **Güvenlik:** Kullanıcı metni HTML olarak basılmaz
+- [x] **Performans:** İkon ve bileşenlerde ağır kütüphane yok
+- [x] **UX:** Dokunma hedefi en az 44 px, görünür odak halkası
+- [x] **Tasarım:** Kontrast WCAG AA (metin 4.5:1), iki temada tutarlı
 
 ## Bitti ölçütü
 360 px genişlikte taşma yok, klavyeyle gezilebiliyor.
 
 ## Kapanış
-- [ ] `npm run check` başarılı
-- [ ] Sonucu `docs/TEST_KAYDI.md`'ye yaz
-- [ ] `ROADMAP.md`'de fazı işaretle
-- [ ] `git add -A && git commit -m "faz-2: Tasarım sistemi" && git push`
+- [x] `npm run check` başarılı
+- [x] Sonucu `docs/TEST_KAYDI.md`'ye yaz
+- [x] `ROADMAP.md`'de fazı işaretle
+- [x] `git add -A && git commit -m "faz-2: Tasarım sistemi" && git push`
