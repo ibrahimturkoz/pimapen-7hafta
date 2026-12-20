@@ -17,6 +17,15 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+      // Panel kişisel veri gösterir: dizine girmez, başka sayfaya gömülemez.
+      ...["/panel", "/panel/:path*", "/giris"].map((source) => ({
+        source,
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      })),
     ];
   },
 };

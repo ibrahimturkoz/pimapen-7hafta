@@ -28,3 +28,21 @@ export const SIPARIS_DURUM_ETIKETI: Record<SiparisDurumu, string> = {
   teslim_edildi: "Teslim edildi",
   iptal: "İptal edildi",
 };
+
+// Veritabanındaki private.siparis_durum_gecisini_denetle tetikleyicisiyle aynı (migration 20261220200000).
+export const SIPARIS_GECISLERI: Record<SiparisDurumu, readonly SiparisDurumu[]> = {
+  alindi: ["uretimde", "iptal"],
+  uretimde: ["hazir", "iptal"],
+  hazir: ["teslim_edildi", "iptal"],
+  teslim_edildi: [],
+  iptal: [],
+};
+
+export function siparisGecisiGecerliMi(onceki: SiparisDurumu, yeni: SiparisDurumu): boolean {
+  return SIPARIS_GECISLERI[onceki].includes(yeni);
+}
+
+// Bu durumlardan geri dönülemez; arayüz ayrıca onay ister.
+export function sonDurumMu(durum: SiparisDurumu): boolean {
+  return SIPARIS_GECISLERI[durum].length === 0;
+}

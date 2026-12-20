@@ -26,7 +26,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="tr" className={inter.variable}>
-      <body className="flex flex-col font-sans">
+      {/* Panel sayfaları data-genis işaretiyle geniş ekranda tablo için daha geniş kap kullanır. */}
+      <body className="group/govde flex flex-col font-sans">
         <a
           href="#icerik"
           className="bg-primary text-on-primary sr-only min-h-touch rounded-md px-4 py-3 font-semibold focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10"
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           İçeriğe geç
         </a>
         <header className="border-border bg-surface border-b">
-          <div className="max-w-page mx-auto flex min-h-14 items-center px-4">
+          <div className="max-w-page group-has-[[data-genis]]/govde:max-w-panel mx-auto flex min-h-14 items-center px-4">
             <Link
               href="/"
               className="text-fg inline-flex min-h-touch items-center font-semibold no-underline"
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main
           id="icerik"
           tabIndex={-1}
-          className="max-w-page mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-6 sm:py-10"
+          className="max-w-page group-has-[[data-genis]]/govde:max-w-panel mx-auto flex w-full flex-1 flex-col gap-6 px-4 py-6 sm:py-10"
         >
           {children}
         </main>

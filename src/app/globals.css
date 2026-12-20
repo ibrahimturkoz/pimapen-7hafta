@@ -80,6 +80,7 @@
 
   --spacing-touch: 2.75rem;
   --container-page: 40rem;
+  --container-panel: 72rem;
 }
 
 @layer base {
