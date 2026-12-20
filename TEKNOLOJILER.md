@@ -12,7 +12,7 @@ Sürümler 14.12.2026 tarihinde npm kayıtlarından alındı. `npm install -E` i
 | Veritabanı/Auth | @supabase/supabase-js | 2.120.0 |
 | SSR oturum | @supabase/ssr | 0.12.7 |
 | DB aracı | supabase (CLI) | 3.6.0 |
-| AI | @google/generative-ai (model: gemini-2.0-flash) | ^0.21.0 |
+| AI | @google/genai (model: gemini-2.0-flash) | 3.12.0 |
 | PDF | @react-pdf/renderer | 4.9.2 |
 | E-posta | resend | 6.44.0 |
 | Test | vitest | 5.1.2 |
