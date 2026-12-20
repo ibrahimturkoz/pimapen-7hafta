@@ -9,6 +9,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { SkeletonText } from "@/components/ui/skeleton";
+import { AiSohbetOrnek } from "./ai-sohbet-ornek";
 
 export const metadata: Metadata = {
   title: "Tasarım sistemi",
@@ -81,6 +82,13 @@ export default function DesignSystemPage() {
       <Alert tone="danger" title="Gönderilemedi">
         Bağlantı koptu. Bilgileriniz korunuyor; tekrar gönderin.
       </Alert>
+
+      <Card
+        title="AI talep sohbeti"
+        description="Önizleme sahte çıkarıcıyla çalışır. Mesajda “hata” geçerse manuel form açılır."
+      >
+        <AiSohbetOrnek />
+      </Card>
 
       <SkeletonText />
       <EmptyState

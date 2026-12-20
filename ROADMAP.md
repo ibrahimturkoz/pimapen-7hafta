@@ -16,7 +16,7 @@
 - [x] [Faz 2: Tasarım sistemi](fazlar/faz-2.md) · 15 dk
 - [x] [Faz 3: Veritabanı ve RLS](fazlar/faz-3.md) · 25 dk
 - [x] [Faz 4: Fiyat motoru](fazlar/faz-4.md) · 20 dk
-- [ ] [Faz 5: AI alan çıkarma](fazlar/faz-5.md) · 25 dk
+- [x] [Faz 5: AI alan çıkarma](fazlar/faz-5.md) · 25 dk
 - [ ] [Faz 6: Müşteri talep ekranı](fazlar/faz-6.md) · 20 dk
 - [ ] [Faz 7: PDF teklif](fazlar/faz-7.md) · 15 dk
 - [ ] [Faz 8: Onay ve sipariş](fazlar/faz-8.md) · 15 dk
