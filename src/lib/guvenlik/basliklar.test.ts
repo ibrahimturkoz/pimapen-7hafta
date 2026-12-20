@@ -27,8 +27,8 @@ describe("icerikGuvenlikPolitikasi", () => {
   });
 
   it("gömülmeyi, eklentiyi, base ve dış form hedefini engeller", () => {
-    for (const nonce of ["abc123", undefined]) {
-      const csp = yonergeler(icerikGuvenlikPolitikasi({ nonce, gelistirme: false }));
+    for (const gelistirme of [false, true]) {
+      const csp = yonergeler(icerikGuvenlikPolitikasi({ nonce: "abc123", gelistirme }));
       expect(csp.get("frame-ancestors")).toBe("'none'");
       expect(csp.get("object-src")).toBe("'none'");
       expect(csp.get("base-uri")).toBe("'none'");
@@ -46,8 +46,7 @@ describe("icerikGuvenlikPolitikasi", () => {
   it("eval yalnız geliştirmede", () => {
     const gelistirme = yonergeler(icerikGuvenlikPolitikasi({ nonce: "n", gelistirme: true }));
     expect(gelistirme.get("script-src")).toContain("'unsafe-eval'");
-    const statik = yonergeler(icerikGuvenlikPolitikasi({ gelistirme: false }));
-    expect(statik.get("script-src")).toBe("'self' 'unsafe-inline'");
+    expect(gelistirme.get("script-src")).not.toContain("unsafe-inline");
   });
 });
 

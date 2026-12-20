@@ -1,12 +1,31 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { kurusMetni } from "@/lib/pricing";
+// Barrel değil: "@/lib/pricing" zod şemalarını da istemci paketine taşır.
+import { kurusMetni } from "@/lib/pricing/etiketler";
 
 type Durum = "bos" | "gonderiliyor" | "onaylandi";
+
+// Onaydan sonra sayfa yenilenince TeklifOnay kalkar ve odak kaybolur. Modül değişkeni aynı sayfa
+// içi yenilemede korunur: sonuç bölümü odağı yalnız bu sekmede az önce onay verildiyse alır.
+let azOnceOnaylanan: string | null = null;
+
+export function OnaySonucu({ takipKodu, children }: { takipKodu: string; children: ReactNode }) {
+  const kap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (azOnceOnaylanan !== takipKodu) return;
+    azOnceOnaylanan = null;
+    kap.current?.focus();
+  }, [takipKodu]);
+  return (
+    <div ref={kap} tabIndex={-1}>
+      {children}
+    </div>
+  );
+}
 
 export function TeklifOnay({ takipKodu, toplamKurus }: { takipKodu: string; toplamKurus: number }) {
   const router = useRouter();
@@ -41,6 +60,7 @@ export function TeklifOnay({ takipKodu, toplamKurus }: { takipKodu: string; topl
       });
       if (yanit.ok) {
         setDurum("onaylandi");
+        azOnceOnaylanan = takipKodu;
         requestAnimationFrame(() => basari.current?.focus());
         router.refresh();
         return;

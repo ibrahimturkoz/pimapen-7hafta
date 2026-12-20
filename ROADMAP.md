@@ -24,7 +24,7 @@
 - [x] [Faz 10: E-posta bildirimi](fazlar/faz-10.md) · 10 dk
 - [x] [Faz 11: Yönetim: ürün ve fiyat](fazlar/faz-11.md) · 15 dk
 - [x] [Faz 12: Güvenlik sertleştirme](fazlar/faz-12.md) · 15 dk
-- [ ] [Faz 13: Performans ve UX denetimi](fazlar/faz-13.md) · 10 dk
+- [x] [Faz 13: Performans ve UX denetimi](fazlar/faz-13.md) · 10 dk
 - [ ] [Faz 14: Yayın ve teslim](fazlar/faz-14.md) · 15 dk
 
 ## Kullanım (token dostu)

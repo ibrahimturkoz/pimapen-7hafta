@@ -1,11 +1,5 @@
 import type { NextConfig } from "next";
-import {
-  API_CSP,
-  icerikGuvenlikPolitikasi,
-  ORTAK_GUVENLIK_BASLIKLARI,
-} from "./src/lib/guvenlik/basliklar";
-
-const gelistirme = process.env.NODE_ENV === "development";
+import { API_CSP, ORTAK_GUVENLIK_BASLIKLARI } from "./src/lib/guvenlik/basliklar";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -22,14 +16,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: [...ORTAK_GUVENLIK_BASLIKLARI] },
-      // Statik ana sayfa proxy'den geçmez (önbellekte kalsın); nonce'suz CSP burada.
-      // Diğer sayfaların CSP'si istek başına nonce ile src/proxy.ts'de.
-      {
-        source: "/",
-        headers: [
-          { key: "Content-Security-Policy", value: icerikGuvenlikPolitikasi({ gelistirme }) },
-        ],
-      },
+      // Sayfaların CSP'si istek başına nonce ile src/proxy.ts'de.
       { source: "/api/:path*", headers: [{ key: "Content-Security-Policy", value: API_CSP }] },
       // Takip bağlantısı gizli koddur: arama motoruna ve Referer ile başka siteye gitmez.
       {

@@ -1,15 +1,25 @@
 "use client";
 
+import "@/lib/zod-istemci";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { SkeletonText } from "@/components/ui/skeleton";
 import type { CikarmaSonucu } from "@/lib/ai/cikar";
 import type { AiKatalogu } from "@/lib/ai/katalog";
 import type { OnaylananTalep } from "@/lib/ai/sohbet";
 import type { Musteri, TeklifIstegi, TeklifOzeti as Ozet } from "@/lib/talep/sema";
 import { AiSohbet } from "./ai-sohbet";
-import { IletisimFormu, type IletisimDegerleri } from "./iletisim-formu";
-import { TeklifOzeti } from "./teklif-ozeti";
+import type { IletisimDegerleri } from "./iletisim-formu";
+
+// Sonraki adımlar açılışta görünmez; kodları (zod şemaları dahil) ilk boyamayı geciktirmesin.
+const IletisimFormu = dynamic(() => import("./iletisim-formu").then((m) => m.IletisimFormu), {
+  loading: () => <SkeletonText />,
+});
+const TeklifOzeti = dynamic(() => import("./teklif-ozeti").then((m) => m.TeklifOzeti), {
+  loading: () => <SkeletonText label="Teklif özeti yükleniyor…" />,
+});
 
 type Adim = "sohbet" | "iletisim" | "ozet";
 type Hata = { mesaj: string; duzenle: boolean };

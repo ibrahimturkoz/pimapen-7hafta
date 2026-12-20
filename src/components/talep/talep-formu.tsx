@@ -55,6 +55,7 @@ export function TalepFormu({
 
   function gonder(olay: FormEvent<HTMLFormElement>) {
     olay.preventDefault();
+    const form = olay.currentTarget;
     const secilenler = Object.fromEntries(
       Object.entries(secenekler)
         .filter(([kod, d]) => urun?.secenekler.some((s) => s.kod === kod) && d !== "0" && d !== "")
@@ -77,6 +78,8 @@ export function TalepFormu({
         if (alan in HATA_MESAJI) yeni[alan] ??= HATA_MESAJI[alan];
       }
       setHatalar(yeni);
+      // Hata yalnız görsel kalmasın: ekran okuyucu ilk hatalı alanı ve mesajını okur.
+      requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
     setHatalar({});

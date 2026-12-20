@@ -64,7 +64,7 @@ function yonlendir(hedef: URL, kaynak: NextResponse): NextResponse {
   return yanit;
 }
 
-// Statik ana sayfa ("/"), API ve derleme çıktıları hariç tüm sayfalar. "/"nin CSP'si next.config.ts'de.
+// API, derleme çıktıları ve site ikonu hariç tüm sayfalar ("/" dahil).
 export const config = {
-  matcher: ["/((?!api/|_next/static/|_next/image|favicon\\.ico).+)"],
+  matcher: ["/", "/((?!api/|_next/static/|_next/image|favicon\\.ico|icon\\.svg).+)"],
 };

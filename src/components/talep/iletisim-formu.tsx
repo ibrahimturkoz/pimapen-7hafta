@@ -32,6 +32,7 @@ export function IletisimFormu({
 
   function gonder(olay: FormEvent<HTMLFormElement>) {
     olay.preventDefault();
+    const form = olay.currentTarget;
     const sonuc = musteriSemasi.safeParse(degerler);
     if (!sonuc.success) {
       const yeni: Partial<Record<Alan, string>> = {};
@@ -40,6 +41,8 @@ export function IletisimFormu({
         if (alan in HATA_MESAJI) yeni[alan] ??= HATA_MESAJI[alan];
       }
       setHatalar(yeni);
+      // Hata yalnız görsel kalmasın: ekran okuyucu ilk hatalı alanı ve mesajını okur.
+      requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
     setHatalar({});

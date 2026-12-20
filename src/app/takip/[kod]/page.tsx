@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { TeklifDurumRozeti } from "@/components/takip/durum-rozeti";
 import { SiparisZamanCizelgesi } from "@/components/takip/siparis-zaman-cizelgesi";
-import { TeklifOnay } from "@/components/takip/teklif-onay";
+import { OnaySonucu, TeklifOnay } from "@/components/takip/teklif-onay";
 import { PdfIndir } from "@/components/talep/pdf-indir";
 import { Alert } from "@/components/ui/alert";
 import { ErrorState } from "@/components/ui/error-state";
@@ -46,10 +46,12 @@ function DurumBolumu({ gorunum, takipKodu }: { gorunum: TakipGorunumu; takipKodu
   if (gorunum.durum === "onaylandi") {
     return (
       <section aria-labelledby="siparis-baslik" className="flex flex-col gap-4">
-        <Alert tone="success" title="Siparişiniz alındı">
-          Teklifi onayladınız. Atölye üretim planını sizinle paylaşacak; aşamaları bu sayfadan
-          izleyebilirsiniz.
-        </Alert>
+        <OnaySonucu takipKodu={takipKodu}>
+          <Alert tone="success" title="Siparişiniz alındı">
+            Teklifi onayladınız. Atölye üretim planını sizinle paylaşacak; aşamaları bu sayfadan
+            izleyebilirsiniz.
+          </Alert>
+        </OnaySonucu>
         <h2 id="siparis-baslik">Sipariş durumu</h2>
         {gorunum.siparis ? (
           <SiparisZamanCizelgesi adimlar={gorunum.siparis.adimlar} />

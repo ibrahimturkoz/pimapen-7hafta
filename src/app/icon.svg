@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .zemin { fill: #1d4ed8; }
+    .harf { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .zemin { fill: #60a5fa; }
+      .harf { fill: #0b0f17; }
+    }
+  </style>
+  <rect class="zemin" width="32" height="32" rx="7" />
+  <path class="harf" d="M8 8h16v4h-6v13h-4V12H8z" />
+</svg>

@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { controlClasses, Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { SkeletonText } from "@/components/ui/skeleton";
 import type { CikarmaSonucu } from "@/lib/ai/cikar";
 import type { AiKatalogu } from "@/lib/ai/katalog";
 import { MAX_CEVAP_METNI, MAX_TALEP_METNI } from "@/lib/ai/sinirlar";
@@ -17,7 +19,11 @@ import {
   type Taslak,
 } from "@/lib/ai/sohbet";
 import { cn } from "@/lib/cn";
-import { TalepFormu } from "./talep-formu";
+
+// Form yalnız onay ya da manuel adımda görünür; açılışta yüklenmez.
+const TalepFormu = dynamic(() => import("./talep-formu").then((m) => m.TalepFormu), {
+  loading: () => <SkeletonText label="Form yükleniyor…" />,
+});
 
 type Mesaj = { id: number; kim: "asistan" | "musteri"; metin: string };
 type Asama = "metin" | "soru" | "onay" | "manuel";
@@ -96,6 +102,8 @@ export function AiSohbet({
     setTalepMetni(temiz);
     setOkumaAsamasi(0);
     setBekliyor(true);
+    // AI beklenirken formun kodu iner; sonuç ne olursa olsun sıradaki adım formdur.
+    void import("./talep-formu");
     try {
       const sonuc = await cikar(temiz);
       if (sonuc.durum === "tamam") ilerle(sonuc.taslak);

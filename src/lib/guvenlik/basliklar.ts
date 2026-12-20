@@ -1,20 +1,18 @@
 // next.config.ts ve proxy ikisi de kullanır; bu yüzden server-only değil ve sır içermez.
 
 type CspAyari = {
-  // Varsa betik ve stil yalnız bu nonce ile çalışır (istek başına üretilen dinamik sayfalar).
-  // Yoksa derlemede üretilen statik sayfa içindir: Next'in satır içi betikleri nonce taşımaz.
-  nonce?: string;
+  // Betik ve stil yalnız bu nonce ile çalışır. Tüm sayfalar istek anında üretilir (kök
+  // not-found connection() kullanır); derlemede üretilen sayfanın betikleri nonce taşımazdı.
+  nonce: string;
   gelistirme: boolean;
 };
 
 export function icerikGuvenlikPolitikasi({ nonce, gelistirme }: CspAyari): string {
   // React geliştirmede hata yığınını eval ile kurar; üretimde eval yok.
   const evalIzni = gelistirme ? " 'unsafe-eval'" : "";
-  const betik = nonce
-    ? `'self' 'nonce-${nonce}' 'strict-dynamic'${evalIzni}`
-    : `'self' 'unsafe-inline'${evalIzni}`;
+  const betik = `'self' 'nonce-${nonce}' 'strict-dynamic'${evalIzni}`;
   // Geliştirme hata katmanı satır içi stil ekler; nonce varken 'unsafe-inline' yok sayılır.
-  const stil = nonce && !gelistirme ? `'self' 'nonce-${nonce}'` : `'self' 'unsafe-inline'`;
+  const stil = gelistirme ? `'self' 'unsafe-inline'` : `'self' 'nonce-${nonce}'`;
 
   return [
     "default-src 'self'",
@@ -42,7 +40,7 @@ export const ORTAK_GUVENLIK_BASLIKLARI = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
 ] as const;
 
