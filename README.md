@@ -167,3 +167,4 @@ Bu depo bir ders projesidir; ayrı bir lisans dosyası bulunmadığından tüm h
 - **Ders:** Yapay Zeka ve Bulut Teknolojileri, 2026–2027
 - **Öğrenci:** İbrahim Türköz
 - **Danışman:** Öğr. Gör. Celal DEMİR
+- Bu proje Bartın MYO final projesi kapsamında geliştirilmiştir. © 2026 İbrahim Türköz
