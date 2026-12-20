@@ -11,7 +11,7 @@
 Çakışmada üstteki kazanır. Ayrıntılar `.cursor/rules/` altında.
 
 ## Fazlar
-- [ ] [Faz 0: Hazırlık](fazlar/faz-0.md) · süre dışı
+- [x] [Faz 0: Hazırlık](fazlar/faz-0.md) · süre dışı
 - [ ] [Faz 1: Proje iskeleti](fazlar/faz-1.md) · 15 dk
 - [ ] [Faz 2: Tasarım sistemi](fazlar/faz-2.md) · 15 dk
 - [ ] [Faz 3: Veritabanı ve RLS](fazlar/faz-3.md) · 25 dk

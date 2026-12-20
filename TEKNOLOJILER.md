@@ -12,7 +12,7 @@ Sürümler 14.12.2026 tarihinde npm kayıtlarından alındı. `npm install -E` i
 | Veritabanı/Auth | @supabase/supabase-js | 2.120.0 |
 | SSR oturum | @supabase/ssr | 0.12.7 |
 | DB aracı | supabase (CLI) | 3.6.0 |
-| AI | @anthropic-ai/sdk (model: claude-haiku-5-5) | 1.20.0 |
+| AI | @google/generative-ai (model: gemini-2.0-flash) | ^0.21.0 |
 | PDF | @react-pdf/renderer | 4.9.2 |
 | E-posta | resend | 6.44.0 |
 | Test | vitest | 5.1.2 |
@@ -24,4 +24,4 @@ Sürümler 14.12.2026 tarihinde npm kayıtlarından alındı. `npm install -E` i
 - Next 16.5.1 çok yeni (7 Aralık); 16.4.6 tercih edildi. Kurulumdan sonra `npm audit` çalıştır.
 - Vercel Hobby planı ticari olmayan kullanım içindir; gerçek işletmede ücretli plan gerekir.
 - Resend'de başkalarına e-posta için doğrulanmış alan adı gerekir.
-- Anthropic API ücretlidir; harcama limiti koy.
+- Gemini API ücretsiz katmanla kullanılır; günlük/dakikalık istek limitlerine dikkat et.
