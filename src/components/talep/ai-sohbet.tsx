@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { controlClasses, Field } from "@/components/ui/field";
@@ -28,6 +28,13 @@ const ONAY_MESAJI = "Anladıklarım aşağıda. Lütfen kontrol edin, gerekirse 
 const MANUEL_MESAJI =
   "Mesajınızı şu an otomatik okuyamadım. Bilgileri aşağıdaki forma girerek devam edebilirsiniz.";
 
+// AI yanıtı tek parça gelir; bekleme süresince aşama aşama geri bildirim verilir.
+const OKUMA_ASAMALARI = [
+  { ms: 0, metin: "Mesajınız okunuyor…" },
+  { ms: 2_500, metin: "Ürün ve ölçüler çıkarılıyor…" },
+  { ms: 6_000, metin: "Biraz uzun sürdü. Olmazsa form açılacak; mesajınız kaybolmaz." },
+] as const;
+
 export function AiSohbet({
   katalog,
   cikar,
@@ -35,7 +42,7 @@ export function AiSohbet({
 }: {
   katalog: AiKatalogu;
   cikar: (metin: string) => Promise<CikarmaSonucu>;
-  onOnay: (talep: OnaylananTalep) => Promise<void> | void;
+  onOnay: (talep: OnaylananTalep, talepMetni: string | null) => Promise<void> | void;
 }) {
   const metinId = useId();
   const sayac = useRef(1);
@@ -46,8 +53,19 @@ export function AiSohbet({
   const [cevap, setCevap] = useState("");
   const [bekliyor, setBekliyor] = useState(false);
   const [gonderimHatasi, setGonderimHatasi] = useState(false);
+  const [talepMetni, setTalepMetni] = useState<string | null>(null);
+  const [okumaAsamasi, setOkumaAsamasi] = useState(0);
 
   const soru = asama === "soru" ? eksikAlan(taslak) : null;
+  const okunuyor = bekliyor && asama === "metin";
+
+  useEffect(() => {
+    if (!okunuyor) return;
+    const zamanlayicilar = OKUMA_ASAMALARI.slice(1).map((a, i) =>
+      setTimeout(() => setOkumaAsamasi(i + 1), a.ms),
+    );
+    return () => zamanlayicilar.forEach(clearTimeout);
+  }, [okunuyor]);
 
   function ekle(...yeni: Omit<Mesaj, "id">[]) {
     setMesajlar((eski) => [...eski, ...yeni.map((m) => ({ ...m, id: sayac.current++ }))]);
@@ -75,6 +93,8 @@ export function AiSohbet({
     const temiz = metin.trim();
     if (temiz.length < 3 || bekliyor) return;
     ekle({ kim: "musteri", metin: temiz });
+    setTalepMetni(temiz);
+    setOkumaAsamasi(0);
     setBekliyor(true);
     try {
       const sonuc = await cikar(temiz);
@@ -100,7 +120,7 @@ export function AiSohbet({
     setBekliyor(true);
     setGonderimHatasi(false);
     try {
-      await onOnay(talep);
+      await onOnay(talep, talepMetni);
     } catch {
       setGonderimHatasi(true);
     } finally {
@@ -123,14 +143,20 @@ export function AiSohbet({
             {m.metin}
           </li>
         ))}
-        {bekliyor && asama === "metin" && (
-          <li className="bg-surface text-muted self-start rounded-lg px-4 py-2">Okunuyor…</li>
+        {okunuyor && (
+          <li className="bg-surface text-muted self-start rounded-lg px-4 py-2">
+            {OKUMA_ASAMALARI[okumaAsamasi]?.metin}
+          </li>
         )}
       </ol>
 
       {asama === "metin" && (
         <form onSubmit={metniGonder} className="flex flex-col gap-3">
-          <Field id={metinId} label="Talebiniz" hint={`En fazla ${MAX_TALEP_METNI} karakter.`}>
+          <Field
+            id={metinId}
+            label="Talebiniz"
+            hint={`En fazla ${MAX_TALEP_METNI} karakter. Ad, telefon gibi kişisel bilgi yazmayın.`}
+          >
             <textarea
               id={metinId}
               rows={3}
