@@ -7,7 +7,9 @@ export const MAX_ONAY_GOVDESI = 256;
 // PDF üretimi CPU harcar; takip kodu denemesini de yavaşlatır.
 // Takip sayfası ve onay da takip kodu denemesine karşı sınırlıdır.
 // Usta girişi şifre denemesine karşı; Supabase Auth'un kendi sınırına ek olarak.
+// Teklif sayfası her açılışta secret key ile katalog okur; gerçek müşteriye takılmayacak kadar geniş.
 export const HIZ_SINIRLARI = {
+  katalog: { limit: 120, pencereSn: 600 },
   oku: { limit: 10, pencereSn: 600 },
   teklif: { limit: 5, pencereSn: 600 },
   pdf: { limit: 20, pencereSn: 600 },
