@@ -4,21 +4,21 @@
 **Ön koşul:** Faz 6 tamamlandı.
 
 ## TODO
-- [ ] `lib/pdf`: atölye, kalemler, toplam, geçerlilik tarihi
-- [ ] Türkçe karakter destekli yazı tipi göm
-- [ ] İndirme route'u (takip kodu ile)
+- [x] `lib/pdf`: atölye, kalemler, toplam, geçerlilik tarihi
+- [x] Türkçe karakter destekli yazı tipi göm
+- [x] İndirme route'u (takip kodu ile)
 
 ## 4 ilke kontrolü
-- [ ] **Güvenlik:** Kodsuz veya yanlış kodla 404; `Cache-Control: private, no-store`
-- [ ] **Performans:** PDF istek üzerine üretilir, arayüzü bloklamaz
-- [ ] **UX:** İndirme sırasında durum göstergesi ve anlamlı dosya adı
-- [ ] **Tasarım:** Para `tr-TR` biçiminde, düzenli tablo
+- [x] **Güvenlik:** Kodsuz veya yanlış kodla 404; `Cache-Control: private, no-store`
+- [x] **Performans:** PDF istek üzerine üretilir, arayüzü bloklamaz
+- [x] **UX:** İndirme sırasında durum göstergesi ve anlamlı dosya adı
+- [x] **Tasarım:** Para `tr-TR` biçiminde, düzenli tablo
 
 ## Bitti ölçütü
 ğ, ş, İ doğru görünüyor; toplam ekranla aynı.
 
 ## Kapanış
-- [ ] `npm run check` başarılı
-- [ ] Sonucu `docs/TEST_KAYDI.md`'ye yaz
-- [ ] `ROADMAP.md`'de fazı işaretle
-- [ ] `git add -A && git commit -m "faz-7: PDF teklif" && git push`
+- [x] `npm run check` başarılı
+- [x] Sonucu `docs/TEST_KAYDI.md`'ye yaz
+- [x] `ROADMAP.md`'de fazı işaretle
+- [x] `git add -A && git commit -m "faz-7: PDF teklif" && git push`

@@ -1,6 +1,7 @@
 import { Alert } from "@/components/ui/alert";
 import { birimFiyatMetni, DOKUM_BASLIKLARI, kurusMetni, miktarMetni } from "@/lib/pricing";
 import type { TeklifOzeti as Ozet } from "@/lib/talep/sema";
+import { PdfIndir } from "./pdf-indir";
 
 const mm = new Intl.NumberFormat("tr-TR");
 
@@ -44,6 +45,8 @@ export function TeklifOzeti({ ozet, atolyeAdi }: { ozet: Ozet; atolyeAdi: string
           <span className="text-lg tabular-nums">{kurusMetni(ozet.toplamKurus)}</span>
         </p>
       </section>
+
+      <PdfIndir takipKodu={ozet.takipKodu} />
     </div>
   );
 }
