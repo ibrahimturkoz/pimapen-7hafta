@@ -1,0 +1,12 @@
+---
+description: Genel proje kuralları
+alwaysApply: true
+---
+
+# Genel proje kuralları
+- TeklifUsta: ölçüye göre üretim atölyeleri için teklif ve sipariş uygulaması.
+- Fiyatı yalnız `lib/pricing` hesaplar; AI hesaplamaz.
+- Para kuruş tamsayısı, ölçü mm tamsayı.
+- Katmanlar: `lib/ai`, `lib/pricing`, `lib/pdf`, `lib/email`.
+- Yalnız açık fazın kapsamında çalış; `TEKNOLOJILER.md` dışında paket eklemeden önce sor.
+- Öncelik: güvenlik > performans > UX > tasarım.

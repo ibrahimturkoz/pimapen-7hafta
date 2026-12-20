@@ -1,0 +1,12 @@
+---
+description: Front-end tasarım kuralları
+globs: src/**/*.tsx,src/**/*.css
+alwaysApply: false
+---
+
+# Front-end tasarım kuralları
+- Renk, boşluk, radius yalnız token'lardan; sabit hex yazma.
+- Açık ve koyu tema; WCAG AA kontrast.
+- En fazla 2 yazı tipi ağırlık ailesi ve net başlık hiyerarşisi.
+- Ortak bileşenleri yeniden kullan; ekran başına tek birincil eylem.
+- Süs animasyonu yok; `prefers-reduced-motion` uyumu.

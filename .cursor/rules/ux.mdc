@@ -1,0 +1,12 @@
+---
+description: Kullanıcı deneyimi kuralları
+globs: src/**/*.tsx,src/**/*.css
+alwaysApply: false
+---
+
+# Kullanıcı deneyimi kuralları
+- Mobil öncelikli (360 px'ten başla).
+- Her veri ekranında yükleniyor, boş ve hata durumu.
+- Sade Türkçe; hata mesajı çözümü de söyler.
+- Etiketli alanlar, klavye erişimi, görünür odak, 44 px dokunma hedefi.
+- Hata sonrası kullanıcı girdisi korunur; geri alınamaz işlemde onay.

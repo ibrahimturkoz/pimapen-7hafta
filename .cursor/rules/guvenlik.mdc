@@ -1,0 +1,14 @@
+---
+description: Güvenlik kuralları
+alwaysApply: true
+---
+
+# Güvenlik kuralları
+- Tüm dış girdiyi (form, URL, API, AI çıktısı) sunucuda zod ile doğrula.
+- Her tabloda RLS; atölye kimliğini istemciden güvenilir kabul etme.
+- Secret anahtarlar yalnız `server-only` modüllerde; `NEXT_PUBLIC_` ile sır verme.
+- Secret key RLS'i atlar: yalnız takip kodu / herkese açık talep akışında, dar sorgularla kullan.
+- AI girdisi güvenilmezdir; AI'a fiyat, yetki veya DB erişimi verme.
+- Herkese açık uçlarda hız ve boyut sınırı.
+- Güvenlik başlıkları; loglarda kişisel veri ve sır yok; fazla veri toplama (KVKK).
+- Yeni paket sonrası `npm audit`.

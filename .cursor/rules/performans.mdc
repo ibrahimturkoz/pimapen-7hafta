@@ -1,0 +1,12 @@
+---
+description: Performans kuralları
+alwaysApply: false
+---
+
+# Performans kuralları
+- Varsayılan Server Component; `use client` yalnız etkileşim için.
+- Listelerde sayfalama; `select *` yok; sorgulanan alanlara indeks; N+1 yok.
+- Kişiye/atölyeye özel veriyi paylaşımlı önbelleğe alma.
+- Uzun yanıtlarda akış; e-posta yanıtı bekletmez; PDF istek üzerine.
+- Ağır paketi yalnız sunucuda ya da dinamik import ile kullan.
+- Hedef: Lighthouse mobil ≥ 90, LCP < 2,5 sn, CLS < 0,1.
