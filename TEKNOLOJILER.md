@@ -9,6 +9,7 @@ Sürümler 14.12.2026 tarihinde npm kayıtlarından alındı. `npm install -E` i
 | Dil | typescript | 5.9.3 |
 | Stil | tailwindcss, @tailwindcss/postcss | 4.3.5 |
 | Doğrulama | zod | 4.6.7 |
+| Sunucu sınırı | server-only | 0.0.1 |
 | Veritabanı/Auth | @supabase/supabase-js | 2.120.0 |
 | SSR oturum | @supabase/ssr | 0.12.7 |
 | DB aracı | supabase (CLI) | 3.6.0 |
