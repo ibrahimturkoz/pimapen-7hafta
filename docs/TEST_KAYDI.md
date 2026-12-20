@@ -10,3 +10,8 @@
 | 20.12.2026 | Faz 2 | `npm audit` (tailwindcss, @tailwindcss/postcss sonrası) | Başarılı | 0 açık |
 | 20.12.2026 | Faz 2 | `/tasarim` 360 px, açık/koyu tema | Başarılı | `scrollWidth` 360 (taşma yok); tüm etkileşimli öğeler ≥ 44 px; `:focus-visible` 3 px halka |
 | 20.12.2026 | Faz 2 | Klavye gezinme | Başarılı | "İçeriğe geç" bağlantısı, etiketli alanlar, `aria-invalid` + `aria-describedby` hata bağı |
+| 20.12.2026 | Faz 3 | `supabase db push --remote --include-seed` | Başarılı | 1 migration (8 tablo, RLS, yetkiler, indeksler) + seed: 1 atölye, 3 ürün tipi, 8 fiyat kuralı |
+| 20.12.2026 | Faz 3 | `npm run test:db` (iki atölyeyle çapraz erişim, gerçek Supabase) | Başarılı | 39 test: anonim rol 8 tabloda 42501; A, B'nin 8 tablodaki satırını göremez; B adına ekleme/güncelleme/silme, satırı B'ye taşıma, B'nin teklifine kalem bağlama (FK 23503), kendini B'ye üye yapma engelli; takip kodu istemciden belirlenemez; durum geçmişi yalnız tetikleyiciyle yazılır. Geçici kayıtlar test sonunda silinir |
+| 20.12.2026 | Faz 3 | `npm run check` | Başarılı | 3 test dosyası, 53 test; durum listesi ↔ DB enum eşleşmesi |
+| 20.12.2026 | Faz 3 | `supabase db lint --remote` | Başarılı | `public` ve `private` şemalarında sorun yok (tek bulgu Supabase'in kendi `extensions` fonksiyonunda) |
+| 20.12.2026 | Faz 3 | `npm audit` (@supabase/supabase-js, supabase CLI sonrası) | Başarılı | 0 açık |
