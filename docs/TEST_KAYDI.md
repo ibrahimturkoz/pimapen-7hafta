@@ -15,3 +15,9 @@
 | 20.12.2026 | Faz 3 | `npm run check` | Başarılı | 3 test dosyası, 53 test; durum listesi ↔ DB enum eşleşmesi |
 | 20.12.2026 | Faz 3 | `supabase db lint --remote` | Başarılı | `public` ve `private` şemalarında sorun yok (tek bulgu Supabase'in kendi `extensions` fonksiyonunda) |
 | 20.12.2026 | Faz 3 | `npm audit` (@supabase/supabase-js, supabase CLI sonrası) | Başarılı | 0 açık |
+| 20.12.2026 | Faz 4 | `npm run check` | Başarılı | 4 test dosyası, 113 test (60'ı fiyat motoru) |
+| 20.12.2026 | Faz 4 | 3 ürün (seed fiyatlarıyla) | Başarılı | PVC pencere 1200×1500, 2 adet, kanat + antrasit = 25.740,00 ₺; cam balkon 4350×1850 + antrasit + montaj = 62.856,25 ₺; üst dolap 2400 mm + 4 parlak kapak = 24.000,00 ₺. Sabit kalem adetle çarpılmaz |
+| 20.12.2026 | Faz 4 | Aynı girdi aynı fiyat | Başarılı | 100 tekrar aynı sonuç; kural ve seçenek sırası sonucu değiştirmez; toplam = satırların toplamı |
+| 20.12.2026 | Faz 4 | Yuvarlama (`kurusaYuvarla`, tek yer) | Başarılı | Satır başına bir kez, kuruşa yarım yukarı (50.550,5 → 50.551; 521.561,04 → 521.561); BigInt ara hesap |
+| 20.12.2026 | Faz 4 | Sınır testleri | Başarılı | 0, negatif, ondalıklı, metin, NaN, sonsuz, 20.000 mm üstü ölçü → `OLCU_GECERSIZ`; ürün aralığı dışı → `OLCU_ARALIK_DISI`; adet 0/negatif/1.001 → `ADET_GECERSIZ`; bilinmeyen/başka ürünün seçeneği → `BILINMEYEN_SECENEK`; m² seçeneğine miktar → `SECENEK_MIKTARI_GECERSIZ`; 1.000.000.000 ₺ üstü → `TUTAR_SINIR_ASIMI`; bozuk kural → `FIYAT_KURALI_GECERSIZ` |
+| 20.12.2026 | Faz 4 | Güvenlik ve saflık | Başarılı | Talepteki `toplamKurus`, `birimFiyatKurus`, `fiyat`, `kurallar` alanları atılır, sonuç değişmez; modül yalnız `zod` ve kendi dosyalarını içe aktarır (async, fetch, `process.env`, zaman, rastgelelik yok); hesap türleri DB enum'u ile aynı |
