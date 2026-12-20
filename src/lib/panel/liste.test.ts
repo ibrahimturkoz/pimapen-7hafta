@@ -4,6 +4,7 @@ import {
   listeAdresi,
   listeFiltresiOku,
   MAX_SAYFA,
+  panelOzetiniDonustur,
   SAYFA_BOYUTU,
   sayfaAraligi,
   sayfala,
@@ -142,5 +143,29 @@ describe("satır dönüşümleri", () => {
     expect(detay.kalemler).toEqual([
       { urunAdi: "Cam balkon", genislikMm: 4000, yukseklikMm: 1850, adet: 1 },
     ]);
+  });
+});
+
+describe("panelOzetiniDonustur", () => {
+  it("aktif sipariş üç açık durumun toplamı; bigint metin olarak gelse de sayı olur", () => {
+    expect(
+      panelOzetiniDonustur({
+        bekleyen_teklif: 3,
+        bekleyen_tutar_kurus: "7722000",
+        siparis_alindi: 2,
+        siparis_uretimde: 1,
+        siparis_hazir: 0,
+      }),
+    ).toEqual({
+      bekleyenTeklif: 3,
+      bekleyenTutarKurus: 7722000,
+      aktifSiparis: 3,
+      siparisler: { alindi: 2, uretimde: 1, hazir: 0 },
+    });
+  });
+
+  it("bozuk yanıt reddedilir", () => {
+    expect(() => panelOzetiniDonustur({ bekleyen_teklif: -1 })).toThrow();
+    expect(() => panelOzetiniDonustur(null)).toThrow();
   });
 });

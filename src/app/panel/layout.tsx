@@ -7,7 +7,7 @@ import { cikisYap } from "@/lib/auth/eylemler";
 import { panelOturumu } from "@/lib/auth/sunucu";
 
 export const metadata: Metadata = {
-  title: "Panel",
+  title: { default: "Panel", template: "%s · TeklifUsta" },
   robots: { index: false, follow: false, nocache: true },
 };
 

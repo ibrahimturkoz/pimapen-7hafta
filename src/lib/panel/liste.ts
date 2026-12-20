@@ -158,6 +158,29 @@ export function siparisDetayiniDonustur(girdi: unknown): PanelSiparisDetayi {
   return siparisDetaySemasi.parse(girdi);
 }
 
+const sayi = z.coerce.number().int().min(0);
+
+const panelOzetiSemasi = z
+  .object({
+    bekleyen_teklif: sayi,
+    bekleyen_tutar_kurus: sayi,
+    siparis_alindi: sayi,
+    siparis_uretimde: sayi,
+    siparis_hazir: sayi,
+  })
+  .transform((o) => ({
+    bekleyenTeklif: o.bekleyen_teklif,
+    bekleyenTutarKurus: o.bekleyen_tutar_kurus,
+    aktifSiparis: o.siparis_alindi + o.siparis_uretimde + o.siparis_hazir,
+    siparisler: { alindi: o.siparis_alindi, uretimde: o.siparis_uretimde, hazir: o.siparis_hazir },
+  }));
+
+export type PanelOzeti = z.output<typeof panelOzetiSemasi>;
+
+export function panelOzetiniDonustur(girdi: unknown): PanelOzeti {
+  return panelOzetiSemasi.parse(girdi);
+}
+
 const kisaGunBicimi = new Intl.DateTimeFormat("tr-TR", {
   day: "numeric",
   month: "short",

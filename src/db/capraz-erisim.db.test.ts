@@ -294,9 +294,12 @@ describe("çapraz atölye yazma", () => {
     expect(rows).toEqual([]);
   });
 
+  // Faz 11'den beri silme kimseye açık değil (pasifleştirme var); yetki hatası döner.
   it("A, B'nin ürün tipini ve fiyat kuralını silemez", async () => {
-    basarili(await a.istemci.from("fiyat_kurallari").delete().eq("atolye_id", b.id));
-    basarili(await a.istemci.from("urun_tipleri").delete().eq("id", b.urunTipiId));
+    const kuralSilme = await a.istemci.from("fiyat_kurallari").delete().eq("atolye_id", b.id);
+    const urunSilme = await a.istemci.from("urun_tipleri").delete().eq("id", b.urunTipiId);
+    expect(kuralSilme.error?.code).toBe("42501");
+    expect(urunSilme.error?.code).toBe("42501");
 
     const urun = kontrol(await admin.from("urun_tipleri").select("id").eq("id", b.urunTipiId));
     const kural = kontrol(await admin.from("fiyat_kurallari").select("id").eq("atolye_id", b.id));

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DurumFiltresi, Sayfalama } from "@/components/panel/liste-araclari";
+import { PanelOzeti } from "@/components/panel/panel-ozeti";
 import { TEKLIF_DURUM_TONU } from "@/components/takip/durum-rozeti";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
@@ -14,7 +15,7 @@ import {
   type AramaParametreleri,
   type PanelTeklifi,
 } from "@/lib/panel/liste";
-import { teklifleriListele } from "@/lib/panel/sorgular";
+import { panelOzetiOku, teklifleriListele } from "@/lib/panel/sorgular";
 import { kurusMetni } from "@/lib/pricing";
 
 export const metadata: Metadata = { title: "Teklifler" };
@@ -47,7 +48,10 @@ export default async function TekliflerSayfasi({
   if (!oturum) return null;
 
   const filtre = listeFiltresiOku(await searchParams, TEKLIF_DURUMLARI);
-  const { kayitlar, sonrakiVar } = await teklifleriListele(oturum, filtre);
+  const [{ kayitlar, sonrakiVar }, ozet] = await Promise.all([
+    teklifleriListele(oturum, filtre),
+    panelOzetiOku(oturum),
+  ]);
 
   return (
     <>
@@ -55,6 +59,8 @@ export default async function TekliflerSayfasi({
         <h1>Teklifler</h1>
         <p className="text-muted">Müşterilerinizin istediği teklifler, en yeniden eskiye.</p>
       </header>
+
+      <PanelOzeti ozet={ozet} />
 
       <DurumFiltresi
         yol={YOL}

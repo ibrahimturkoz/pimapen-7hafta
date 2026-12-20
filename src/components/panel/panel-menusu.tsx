@@ -11,6 +11,11 @@ const BAGLANTILAR = [
     ad: "Siparişler",
     etkin: (yol: string) => yol.startsWith("/panel/siparisler"),
   },
+  {
+    href: "/panel/urunler",
+    ad: "Ürünler",
+    etkin: (yol: string) => yol.startsWith("/panel/urunler"),
+  },
 ] as const;
 
 export function PanelMenusu() {

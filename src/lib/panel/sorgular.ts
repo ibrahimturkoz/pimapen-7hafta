@@ -3,12 +3,14 @@ import type { AtolyeOturumu } from "@/lib/auth/sunucu";
 import type { SiparisDurumu, TeklifDurumu } from "@/lib/durumlar";
 import { MAX_PDF_KALEMI } from "@/lib/pdf";
 import {
+  panelOzetiniDonustur,
   sayfaAraligi,
   sayfala,
   siparisDetayiniDonustur,
   siparisSatirlariniDonustur,
   teklifSatirlariniDonustur,
   type ListeFiltresi,
+  type PanelOzeti,
   type PanelSiparisDetayi,
 } from "./liste";
 
@@ -56,6 +58,16 @@ export async function siparisleriListele(
     throw new Error("Siparişler okunamadı.");
   }
   return sayfala(siparisSatirlariniDonustur(data));
+}
+
+// Bekleyen teklif ve aktif sipariş sayıları tek veritabanı çağrısında (public.panel_ozeti).
+export async function panelOzetiOku({ db, atolye }: AtolyeOturumu): Promise<PanelOzeti> {
+  const { data, error } = await db.rpc("panel_ozeti", { p_atolye_id: atolye.id }).single();
+  if (error) {
+    console.error("panel_ozeti", error.code);
+    throw new Error("Panel özeti okunamadı.");
+  }
+  return panelOzetiniDonustur(data);
 }
 
 // Sipariş, teklif özeti, kalemler ve durum geçmişi tek sorguda.

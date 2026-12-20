@@ -49,7 +49,8 @@ export type AtolyeKatalogu = {
   aiKatalogu: AiKatalogu | null;
 };
 
-// Herkese açık sayfa ve uçlar için: yalnız aktif ürünler, yalnız gereken sütunlar, tek sorgu.
+// Herkese açık sayfa ve uçlar için: yalnız aktif ürünler ve aktif kurallar, yalnız gereken
+// sütunlar, tek sorgu. Aktif zorunlu kuralı olmayan ürünün fiyatı hesaplanamaz; listelenmez.
 export const atolyeKataloguOku = cache(async (slug: string): Promise<AtolyeKatalogu | null> => {
   const gecerliSlug = atolyeSlugSemasi.safeParse(slug);
   if (!gecerliSlug.success) return null;
@@ -61,6 +62,7 @@ export const atolyeKataloguOku = cache(async (slug: string): Promise<AtolyeKatal
     )
     .eq("slug", gecerliSlug.data)
     .eq("urun_tipleri.aktif", true)
+    .eq("urun_tipleri.fiyat_kurallari.aktif", true)
     .order("ad", { referencedTable: "urun_tipleri" })
     .limit(50, { referencedTable: "urun_tipleri" })
     .maybeSingle();
@@ -74,26 +76,28 @@ export const atolyeKataloguOku = cache(async (slug: string): Promise<AtolyeKatal
   const satir = satirSemasi.safeParse(data);
   if (!satir.success) throw new Error("Atölye kataloğu beklenen biçimde değil.");
 
-  const urunler: KatalogUrunu[] = satir.data.urun_tipleri.map((u) => ({
-    id: u.id,
-    kod: u.kod,
-    ad: u.ad,
-    fiyat: {
-      urun: {
-        minGenislikMm: u.min_genislik_mm,
-        maxGenislikMm: u.max_genislik_mm,
-        minYukseklikMm: u.min_yukseklik_mm,
-        maxYukseklikMm: u.max_yukseklik_mm,
+  const urunler: KatalogUrunu[] = satir.data.urun_tipleri
+    .filter((u) => u.fiyat_kurallari.some((k) => k.zorunlu))
+    .map((u) => ({
+      id: u.id,
+      kod: u.kod,
+      ad: u.ad,
+      fiyat: {
+        urun: {
+          minGenislikMm: u.min_genislik_mm,
+          maxGenislikMm: u.max_genislik_mm,
+          minYukseklikMm: u.min_yukseklik_mm,
+          maxYukseklikMm: u.max_yukseklik_mm,
+        },
+        kurallar: u.fiyat_kurallari.map((k): FiyatKurali => ({
+          kod: k.kod,
+          ad: k.ad,
+          hesapTuru: k.hesap_turu,
+          birimFiyatKurus: k.birim_fiyat_kurus,
+          zorunlu: k.zorunlu,
+        })),
       },
-      kurallar: u.fiyat_kurallari.map((k): FiyatKurali => ({
-        kod: k.kod,
-        ad: k.ad,
-        hesapTuru: k.hesap_turu,
-        birimFiyatKurus: k.birim_fiyat_kurus,
-        zorunlu: k.zorunlu,
-      })),
-    },
-  }));
+    }));
 
   return {
     atolye: {
