@@ -4,22 +4,22 @@
 **Ön koşul:** Faz 12 tamamlandı.
 
 ## TODO
-- [ ] Lighthouse mobil: müşteri sayfaları
-- [ ] Paket boyutu ve gereksiz `use client` temizliği
-- [ ] Klavye ve ekran okuyucu etiketleri
-- [ ] Uçtan uca elle senaryo
+- [x] Lighthouse mobil: müşteri sayfaları
+- [x] Paket boyutu ve gereksiz `use client` temizliği
+- [x] Klavye ve ekran okuyucu etiketleri
+- [x] Uçtan uca elle senaryo
 
 ## 4 ilke kontrolü
-- [ ] **Güvenlik:** Atölyeye özel veri paylaşımlı önbelleğe girmez
-- [ ] **Performans:** Lighthouse ≥ 90; LCP < 2,5 sn, CLS < 0,1
-- [ ] **UX:** Her ekranda yükleniyor/boş/hata kontrolü
-- [ ] **Tasarım:** İki temada kontrast ve hizalama
+- [x] **Güvenlik:** Atölyeye özel veri paylaşımlı önbelleğe girmez
+- [x] **Performans:** Lighthouse ≥ 90; LCP < 2,5 sn, CLS < 0,1
+- [x] **UX:** Her ekranda yükleniyor/boş/hata kontrolü
+- [x] **Tasarım:** İki temada kontrast ve hizalama
 
 ## Bitti ölçütü
 Ölçüm sonuçları kayıtlı.
 
 ## Kapanış
-- [ ] `npm run check` başarılı
-- [ ] Sonucu `docs/TEST_KAYDI.md`'ye yaz
-- [ ] `ROADMAP.md`'de fazı işaretle
-- [ ] `git add -A && git commit -m "faz-13: Performans ve UX denetimi" && git push`
+- [x] `npm run check` başarılı
+- [x] Sonucu `docs/TEST_KAYDI.md`'ye yaz
+- [x] `ROADMAP.md`'de fazı işaretle
+- [x] `git add -A && git commit -m "faz-13: Performans ve UX denetimi" && git push`
