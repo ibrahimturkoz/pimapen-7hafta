@@ -8,7 +8,8 @@ import { teklifOlustur, type TeklifKaydi } from "./teklif-olustur";
 
 vi.mock("server-only", () => ({}));
 
-const { ayniKaynakMi, hizAnahtari, istemciIpsi, jsonGovdesiOku } = await import("./istek");
+const { ayniKaynakMi, hizAnahtari, hizOnegi, istemciIpsi, jsonGovdesiOku } =
+  await import("./istek");
 
 // Örnek veri supabase/seed.sql ile aynı.
 const kurallar: FiyatKurali[] = [
@@ -185,6 +186,24 @@ describe("musteriSemasi", () => {
   it.each(["123", "0532 abc 45 67", "1".repeat(21)])("geçersiz: %s", (telefon) => {
     expect(musteriSemasi.safeParse({ ad: "Ali", telefon }).success).toBe(false);
   });
+  it.each(["Ayşe Yılmaz", "Gülşen İğdeli", "Ali O'Brien", "Mehmet-Ali Öz", "Dr. Ece Su"])(
+    "geçerli ad: %s",
+    (ad) => {
+      expect(musteriSemasi.safeParse({ ad, telefon: "0532 123 45 67" }).success).toBe(true);
+    },
+  );
+  // Ad, atölye adına giden e-postada görünür; bağlantı ve iletişim bilgisi taşıyamaz.
+  it.each([
+    "Kazandınız https://kotu.example",
+    "kotu.example",
+    "Ali kotu.example/odul",
+    "ali@kotu.example",
+    "Ödül için 0850 000 00 00",
+    "<b>Ali</b>",
+    "-Ali",
+  ])("geçersiz ad: %s", (ad) => {
+    expect(musteriSemasi.safeParse({ ad, telefon: "0532 123 45 67" }).success).toBe(false);
+  });
 });
 
 function istek(govde: BodyInit, basliklar: Record<string, string> = {}) {
@@ -252,5 +271,16 @@ describe("IP ve hız anahtarı", () => {
     expect(hizAnahtari("teklif", "203.0.113.7", "sir")).toBe(a);
     expect(hizAnahtari("oku", "203.0.113.7", "sir")).not.toBe(a);
     expect(hizAnahtari("teklif", "203.0.113.7", "baska")).not.toBe(a);
+  });
+  it("IPv6 adresleri /64 bloğu olarak sayılır; IPv4 değişmez", () => {
+    const blok = "2001:db8:abcd:12::/64";
+    expect(hizOnegi("2001:db8:abcd:12::1")).toBe(blok);
+    expect(hizOnegi("2001:0DB8:abcd:0012:ffff:ffff:ffff:ffff")).toBe(blok);
+    expect(hizOnegi("2001:db8:abcd:12:1:2:3:4")).toBe(blok);
+    expect(hizOnegi("2001:db8:abcd:13::1")).not.toBe(blok);
+    expect(hizOnegi("::1")).toBe("0:0:0:0::/64");
+    expect(hizOnegi("::ffff:203.0.113.7")).toBe("203.0.113.7");
+    expect(hizOnegi("203.0.113.7")).toBe("203.0.113.7");
+    expect(hizOnegi("bilinmiyor")).toBe("bilinmiyor");
   });
 });

@@ -64,7 +64,7 @@ async function atolyeKur(harf: string) {
 
 async function kullaniciKur(harf: string, atolyeId: string | null) {
   const eposta = `panel-${harf}-${ek}@example.com`;
-  const sifre = randomBytes(18).toString("base64url");
+  const sifre = `${randomBytes(18).toString("base64url")}Aa1`;
   const olusan = await admin.auth.admin.createUser({
     email: eposta,
     password: sifre,
@@ -144,7 +144,7 @@ describe("usta girişi", () => {
   it("açık kayıt kapalı", async () => {
     const { data, error } = await anonim.auth.signUp({
       email: `kayit-${ek}@example.com`,
-      password: randomBytes(18).toString("base64url"),
+      password: `${randomBytes(18).toString("base64url")}Aa1`,
     });
     expect(error?.code).toBe("signup_disabled");
     expect(data.user).toBeNull();

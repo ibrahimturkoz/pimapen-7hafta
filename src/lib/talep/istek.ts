@@ -61,20 +61,39 @@ export function istemciIpsi(istek: Request | Headers): string {
   return /^[0-9a-fA-F:.]{2,45}$/.test(aday) ? aday : "bilinmiyor";
 }
 
-// IP kaydedilmez; yalnız sunucu sırrıyla üretilmiş özeti tutulur.
-export function hizAnahtari(tur: HizSiniriTuru, ip: string, sir: string): string {
-  const ozet = createHmac("sha256", sir).update(`hiz:${tur}:${ip}`).digest("base64url");
+// Bir IPv6 kullanıcısı genelde bütün bir /64 bloğunu kullanır; sınır adres başına değil blok
+// başına sayılır. IPv4'e eşlenmiş IPv6 adresi IPv4 olarak sayılır.
+export function hizOnegi(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const kucuk = ip.toLowerCase();
+  const eslenmis = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(kucuk);
+  if (eslenmis) return eslenmis[1]!;
+
+  const parcalar = kucuk.split("::");
+  if (parcalar.length > 2 || kucuk.includes(".")) return kucuk;
+  const bas = parcalar[0] ? parcalar[0].split(":") : [];
+  const son = parcalar[1] ? parcalar[1].split(":") : [];
+  const eksik = 8 - bas.length - son.length;
+  const gruplar =
+    parcalar.length === 2 ? [...bas, ...Array<string>(Math.max(eksik, 0)).fill("0"), ...son] : bas;
+  if (gruplar.length !== 8 || gruplar.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return kucuk;
+  return `${gruplar
+    .slice(0, 4)
+    .map((g) => parseInt(g, 16).toString(16))
+    .join(":")}::/64`;
+}
+
+// IP ya da e-posta kaydedilmez; yalnız sunucu sırrıyla üretilmiş özeti tutulur.
+export function hizAnahtari(tur: HizSiniriTuru, kimlik: string, sir: string): string {
+  const ozet = createHmac("sha256", sir).update(`hiz:${tur}:${kimlik}`).digest("base64url");
   return `${tur}:${ozet.slice(0, 32)}`;
 }
 
 // Veritabanına ulaşılamazsa isteği geçirmeyiz (kapalı başarısızlık).
-export async function hizSiniriniTuket(
-  istek: Request | Headers,
-  tur: HizSiniriTuru,
-): Promise<boolean> {
+async function sayaciTuket(tur: HizSiniriTuru, kimlik: string): Promise<boolean> {
   const { limit, pencereSn } = HIZ_SINIRLARI[tur];
   const { data, error } = await yoneticiIstemcisi().rpc("hiz_siniri_tuket", {
-    p_anahtar: hizAnahtari(tur, istemciIpsi(istek), env().SUPABASE_SECRET_KEY),
+    p_anahtar: hizAnahtari(tur, kimlik, env().SUPABASE_SECRET_KEY),
     p_limit: limit,
     p_pencere_sn: pencereSn,
   });
@@ -83,6 +102,18 @@ export async function hizSiniriniTuket(
     return false;
   }
   return data === true;
+}
+
+export async function hizSiniriniTuket(
+  istek: Request | Headers,
+  tur: HizSiniriTuru,
+): Promise<boolean> {
+  return sayaciTuket(tur, hizOnegi(istemciIpsi(istek)));
+}
+
+// IP'den bağımsız sayaç: tek hesap (e-posta) ya da tüm istekler için ortak tavan.
+export async function kimlikSiniriniTuket(tur: HizSiniriTuru, kimlik: string): Promise<boolean> {
+  return sayaciTuket(tur, `kimlik:${kimlik}`);
 }
 
 export function jsonYanit(govde: unknown, durum = 200, ekBasliklar?: HeadersInit): Response {

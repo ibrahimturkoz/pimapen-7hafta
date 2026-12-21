@@ -7,6 +7,7 @@ import {
   hizSiniriniTuket,
   jsonGovdesiOku,
   jsonYanit,
+  kimlikSiniriniTuket,
 } from "@/lib/talep/istek";
 import { okuIstegiSemasi } from "@/lib/talep/sema";
 import { MAX_OKU_GOVDESI } from "@/lib/talep/sinirlar";
@@ -38,6 +39,10 @@ export async function POST(istek: Request) {
         "ATOLYE_YOK",
         "Atölye bulunamadı. Bağlantıyı atölyeden yeniden isteyin.",
       );
+    }
+    // Toplam tavan dolduysa AI çağrılmaz; müşteri formu elle doldurur.
+    if (!(await kimlikSiniriniTuket("okuGenel", "genel"))) {
+      return jsonYanit({ durum: "manuel", neden: "ai_hatasi" });
     }
     return jsonYanit(await alanlariCikar(girdi.data.metin, katalog.aiKatalogu, geminiIstemcisi));
   } catch {

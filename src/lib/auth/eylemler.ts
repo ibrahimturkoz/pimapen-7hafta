@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { hizSiniriniTuket } from "@/lib/talep/istek";
+import { hizSiniriniTuket, kimlikSiniriniTuket } from "@/lib/talep/istek";
 import { GIRIS_YOLU, guvenliDonusYolu } from "./ayar";
 import { kullaniciIstemcisi } from "./sunucu";
 
@@ -29,6 +29,13 @@ export async function girisYap(_onceki: GirisDurumu, form: FormData): Promise<Gi
   const girdi = girisSemasi.safeParse({ eposta: form.get("eposta"), sifre: form.get("sifre") });
   if (!girdi.success) {
     return { eposta, hata: "E-posta adresinizi ve şifrenizi eksiksiz yazın." };
+  }
+
+  if (!(await kimlikSiniriniTuket("girisHesap", girdi.data.eposta))) {
+    return {
+      eposta,
+      hata: "Bu hesap için çok fazla giriş denemesi yapıldı. 10 dakika bekleyip tekrar deneyin.",
+    };
   }
 
   const db = await kullaniciIstemcisi();

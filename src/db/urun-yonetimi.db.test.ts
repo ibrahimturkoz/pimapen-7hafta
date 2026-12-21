@@ -52,7 +52,7 @@ async function atolyeKur(harf: string) {
 
 async function kullaniciKur(ad: string, atolyeId: string, rol: "sahip" | "calisan") {
   const eposta = `yonetim-${ad}-${ek}@example.com`;
-  const sifre = randomBytes(18).toString("base64url");
+  const sifre = `${randomBytes(18).toString("base64url")}Aa1`;
   const olusan = await admin.auth.admin.createUser({
     email: eposta,
     password: sifre,
@@ -436,6 +436,48 @@ describe("eski tekliflerin fiyatı değişmez", () => {
     kontrol(
       await sahipA.from("teklifler").update({ toplam_kurus: 500000 }).eq("id", t.id).select("id"),
     );
+  });
+
+  it("gönderilmiş teklif taslağa dönemez; fiyat kilidi durumla aşılamaz (secret key dahil)", async () => {
+    const t = await teklifKur("gonderildi");
+    for (const db of [sahipA, calisanA, admin]) {
+      const { error } = await db.from("teklifler").update({ durum: "taslak" }).eq("id", t.id);
+      expect(error?.code).toBe("23514");
+    }
+    const satir = kontrol(await admin.from("teklifler").select("durum").eq("id", t.id).single());
+    expect(satir.durum).toBe("gonderildi");
+  });
+
+  it("üye teklifi müşteri yerine onaylayamaz ve kendisi sipariş açamaz", async () => {
+    const t = await teklifKur("gonderildi");
+    for (const db of [sahipA, calisanA]) {
+      const onay = await db.from("teklifler").update({ durum: "onaylandi" }).eq("id", t.id);
+      expect(onay.error?.code).toBe("42501");
+      const siparis = await db
+        .from("siparisler")
+        .insert({ atolye_id: A.id, teklif_id: t.id, durum: "teslim_edildi" });
+      expect(siparis.error?.code).toBe("42501");
+    }
+    const satir = kontrol(await admin.from("teklifler").select("durum").eq("id", t.id).single());
+    expect(satir.durum).toBe("gonderildi");
+  });
+
+  it("üye gönderilmiş teklife kalem ekleyemez; yeni teklifi yalnız taslak açar", async () => {
+    const t = await teklifKur("gonderildi");
+    const kalem = await calisanA.from("teklif_kalemleri").insert({
+      atolye_id: A.id,
+      teklif_id: t.id,
+      urun_tipi_id: urunId,
+      genislik_mm: 1000,
+      yukseklik_mm: 1000,
+      birim_fiyat_kurus: 1,
+      tutar_kurus: 1,
+    });
+    expect(kalem.error?.code).toBe("23514");
+    const teklif = await calisanA
+      .from("teklifler")
+      .insert({ atolye_id: A.id, durum: "onaylandi", musteri_ad: "Sahte Onay" });
+    expect(teklif.error?.code).toBe("42501");
   });
 });
 

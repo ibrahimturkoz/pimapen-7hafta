@@ -10,7 +10,7 @@ export type IletisimDegerleri = { ad: string; telefon: string; eposta: string };
 type Alan = keyof IletisimDegerleri;
 
 const HATA_MESAJI: Record<Alan, string> = {
-  ad: "Adınızı yazın (en az 2 harf).",
+  ad: "Adınızı yalnız harflerle yazın (en az 2 harf; rakam ve bağlantı olmadan).",
   telefon: "Telefonu alan koduyla yazın, örneğin 0532 123 45 67.",
   eposta: "E-posta adresini kontrol edin ya da boş bırakın.",
 };
@@ -42,7 +42,9 @@ export function IletisimFormu({
       }
       setHatalar(yeni);
       // Hata yalnız görsel kalmasın: ekran okuyucu ilk hatalı alanı ve mesajını okur.
-      requestAnimationFrame(() => form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
+      requestAnimationFrame(() =>
+        form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus(),
+      );
       return;
     }
     setHatalar({});

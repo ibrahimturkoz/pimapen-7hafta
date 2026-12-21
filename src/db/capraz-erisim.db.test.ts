@@ -56,7 +56,7 @@ function kontrol<R extends Sonuc>(sonuc: R): NonNullable<R["data"]> {
 
 async function atolyeKur(harf: string): Promise<Atolye> {
   const eposta = `rls-${harf}-${ek}@example.com`;
-  const sifre = randomBytes(18).toString("base64url");
+  const sifre = `${randomBytes(18).toString("base64url")}Aa1`;
 
   const olusan = await admin.auth.admin.createUser({
     email: eposta,

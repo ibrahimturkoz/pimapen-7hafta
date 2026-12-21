@@ -13,8 +13,14 @@ const bosIseYok = (deger: unknown) =>
   typeof deger === "string" && deger.trim() === "" ? undefined : deger;
 
 // Yalnız atölyenin geri dönüşü için gereken iletişim bilgisi (KVKK: fazla veri yok).
+// Ad, atölye adına giden e-postaya yazılır: bağlantı, adres ya da rakam taşıyamaz.
 export const musteriSemasi = z.object({
-  ad: z.string().trim().min(2).max(100),
+  ad: z
+    .string()
+    .trim()
+    .min(2)
+    .max(100)
+    .regex(/^\p{L}(?:[\p{L}\p{M} '’-]|\.(?=\s|$))*$/u),
   telefon: z
     .string()
     .trim()
