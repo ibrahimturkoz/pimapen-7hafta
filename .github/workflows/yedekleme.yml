@@ -1,0 +1,97 @@
+name: Veritabanı yedeği
+
+# Yalnız zamanlanmış ve elle tetiklenir: pull_request tetikleyicisi yok, çatal (fork)
+# PR'ları sırlara erişemez.
+on:
+  schedule:
+    - cron: "23 0 * * *" # her gün 00:23 UTC = 03:23 İstanbul
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veritabani-yedegi
+  cancel-in-progress: false
+
+jobs:
+  yedekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      YEDEK_SIFRESI: ${{ secrets.YEDEK_SIFRESI }}
+    steps:
+      - name: Sırları denetle
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$YEDEK_SIFRESI" ]; then
+            echo "::error::SUPABASE_DB_URL ve YEDEK_SIFRESI sırları tanımlı olmalı (docs/YEDEKLEME.md)."
+            exit 1
+          fi
+          if [ "${#YEDEK_SIFRESI}" -lt 32 ]; then
+            echo "::error::YEDEK_SIFRESI en az 32 karakter olmalı."
+            exit 1
+          fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      - name: Döküm al (roller, şema, veri)
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/yedek"
+          cd "$RUNNER_TEMP/yedek"
+          supabase db dump --remote="$SUPABASE_DB_URL" -f roles.sql --role-only
+          supabase db dump --remote="$SUPABASE_DB_URL" -f schema.sql
+          supabase db dump --remote="$SUPABASE_DB_URL" -f data.sql --data-only --use-copy \
+            -x "storage.buckets_vectors" -x "storage.vector_indexes"
+          for f in roles.sql schema.sql data.sql; do
+            [ -s "$f" ] || { echo "::error::$f boş"; exit 1; }
+          done
+          sha256sum roles.sql schema.sql data.sql > SHA256SUMS
+          ls -l
+
+      - name: Geri yüklenebildiğini doğrula
+        run: |
+          supabase init --workdir "$RUNNER_TEMP/geri-yukleme"
+          supabase db start --workdir "$RUNNER_TEMP/geri-yukleme"
+          cd "$RUNNER_TEMP/yedek"
+          psql \
+            --single-transaction \
+            --variable ON_ERROR_STOP=1 \
+            --quiet \
+            --file roles.sql \
+            --file schema.sql \
+            --command 'SET session_replication_role = replica' \
+            --file data.sql \
+            --dbname 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' > /dev/null
+          psql --tuples-only --no-align \
+            --dbname 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' \
+            --command "select 'atolyeler=' || count(*) from public.atolyeler" \
+            --command "select 'urun_tipleri=' || count(*) from public.urun_tipleri" \
+            --command "select 'teklifler=' || count(*) from public.teklifler" \
+            --command "select 'siparisler=' || count(*) from public.siparisler"
+          supabase stop --no-backup --workdir "$RUNNER_TEMP/geri-yukleme"
+
+      - name: Paketle ve şifrele (AES-256)
+        id: paket
+        run: |
+          umask 077
+          cd "$RUNNER_TEMP/yedek"
+          ad="supabase-yedek-$(date -u +%Y-%m-%dT%H%MZ)"
+          tar -czf yedek.tar.gz roles.sql schema.sql data.sql SHA256SUMS
+          printf '%s' "$YEDEK_SIFRESI" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 \
+            --output "$ad.tar.gz.gpg" yedek.tar.gz
+          shred -u roles.sql schema.sql data.sql yedek.tar.gz
+          echo "ad=$ad" >> "$GITHUB_OUTPUT"
+
+      - name: Şifreli yedeği yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.paket.outputs.ad }}
+          path: ${{ runner.temp }}/yedek/${{ steps.paket.outputs.ad }}.tar.gz.gpg
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

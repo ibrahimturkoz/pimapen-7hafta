@@ -9,7 +9,7 @@
 - Uygulama: <https://teklifusta.vercel.app>
 - Örnek atölyenin teklif sayfası: <https://teklifusta.vercel.app/yildiz-pvc/teklif>
 
-Belgeler: [Proje makalesi](docs/PROJE_MAKALESI.md) · [Yol haritası](ROADMAP.md) · [Teknolojiler](TEKNOLOJILER.md) · [Test kaydı](docs/TEST_KAYDI.md)
+Belgeler: [Proje makalesi](docs/PROJE_MAKALESI.md) · [Yol haritası](ROADMAP.md) · [Teknolojiler](TEKNOLOJILER.md) · [Test kaydı](docs/TEST_KAYDI.md) · [Yedekleme](docs/YEDEKLEME.md)
 
 ## Özellikler
 
